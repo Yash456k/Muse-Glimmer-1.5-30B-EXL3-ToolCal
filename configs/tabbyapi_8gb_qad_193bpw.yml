@@ -1,0 +1,9 @@
+# TabbyAPI config for SC-QAD 1.93 bpw on 8 GB discrete GPUs (~96K Q4 KV context).
+# Note: 131K filled Q4 KV hits ~8.05 GiB total device VRAM (7.31 GiB PyTorch reserved); 98304 leaves headroom.
+# Requires ExLlamaV3 >= 1.7.6 / TabbyAPI built on ExLlamaV3 >= 1.7.6.
+model:
+  model_dir: ./models
+  model_name: Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw
+  max_seq_len: 98304
+  cache_mode: Q4
+  # embed_tokens remains in system RAM (~2.69 GB) on discrete GPUs.
