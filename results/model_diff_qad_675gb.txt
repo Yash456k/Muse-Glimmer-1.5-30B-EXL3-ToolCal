@@ -1,0 +1,84 @@
+ -- model.language_model.embed_tokens          rfn_err: 0.000000   max_diff/norm: 0.000000   sqnr: 94.149740   cos_err: 0.000000
+ -- model.language_model.embed_tokens.embed_norm   rfn_err: 0.000000   max_diff/norm: 0.000000   sqnr: 118.221029   cos_err: 0.000000
+ -- model.language_model.layers.0              rfn_err: 0.093568   max_diff/norm: 0.001442   sqnr: 23.439598   cos_err: 0.003510
+ -- model.language_model.layers.1              rfn_err: 0.120940   max_diff/norm: 0.004469   sqnr: 20.333663   cos_err: 0.005961
+ -- model.language_model.layers.2              rfn_err: 0.169483   max_diff/norm: 0.008301   sqnr: 17.830697   cos_err: 0.010732
+ -- model.language_model.layers.3              rfn_err: 0.198543   max_diff/norm: 0.008024   sqnr: 16.467400   cos_err: 0.014894
+ -- model.language_model.layers.4              rfn_err: 0.229837   max_diff/norm: 0.038411   sqnr: 14.973256   cos_err: 0.020065
+ -- model.language_model.layers.5              rfn_err: 0.258288   max_diff/norm: 0.079414   sqnr: 13.615531   cos_err: 0.026020
+ -- model.language_model.layers.6              rfn_err: 0.259181   max_diff/norm: 0.093125   sqnr: 13.472647   cos_err: 0.026906
+ -- model.language_model.layers.7              rfn_err: 0.259017   max_diff/norm: 0.088428   sqnr: 13.314901   cos_err: 0.027862
+ -- model.language_model.layers.8              rfn_err: 0.269647   max_diff/norm: 0.081699   sqnr: 12.534510   cos_err: 0.031846
+ -- model.language_model.layers.9              rfn_err: 0.275864   max_diff/norm: 0.075779   sqnr: 12.075069   cos_err: 0.034804
+ -- model.language_model.layers.10             rfn_err: 0.286145   max_diff/norm: 0.072829   sqnr: 11.597449   cos_err: 0.038477
+ -- model.language_model.layers.11             rfn_err: 0.299791   max_diff/norm: 0.069030   sqnr: 11.097401   cos_err: 0.042985
+ -- model.language_model.layers.12             rfn_err: 0.304408   max_diff/norm: 0.064992   sqnr: 10.866835   cos_err: 0.044980
+ -- model.language_model.layers.13             rfn_err: 0.316570   max_diff/norm: 0.061783   sqnr: 10.484361   cos_err: 0.049282
+ -- model.language_model.layers.14             rfn_err: 0.315745   max_diff/norm: 0.057758   sqnr: 10.467775   cos_err: 0.049513
+ -- model.language_model.layers.15             rfn_err: 0.321513   max_diff/norm: 0.051692   sqnr: 10.291999   cos_err: 0.051787
+ -- model.language_model.layers.16             rfn_err: 0.318239   max_diff/norm: 0.046420   sqnr: 10.372927   cos_err: 0.051036
+ -- model.language_model.layers.17             rfn_err: 0.333503   max_diff/norm: 0.043161   sqnr:  9.872349   cos_err: 0.056708
+ -- model.language_model.layers.18             rfn_err: 0.342730   max_diff/norm: 0.040342   sqnr:  9.620283   cos_err: 0.060451
+ -- model.language_model.layers.19             rfn_err: 0.346835   max_diff/norm: 0.038132   sqnr:  9.586460   cos_err: 0.062643
+ -- model.language_model.layers.20             rfn_err: 0.350473   max_diff/norm: 0.036261   sqnr:  9.571486   cos_err: 0.064994
+ -- model.language_model.layers.21             rfn_err: 0.367320   max_diff/norm: 0.037857   sqnr:  9.226482   cos_err: 0.072208
+ -- model.language_model.layers.22             rfn_err: 0.366897   max_diff/norm: 0.036991   sqnr:  9.304406   cos_err: 0.072640
+ -- model.language_model.layers.23             rfn_err: 0.369900   max_diff/norm: 0.034753   sqnr:  9.349256   cos_err: 0.072783
+ -- model.language_model.layers.24             rfn_err: 0.361780   max_diff/norm: 0.031006   sqnr:  9.586754   cos_err: 0.069426
+ -- model.language_model.layers.25             rfn_err: 0.370566   max_diff/norm: 0.028093   sqnr:  9.361597   cos_err: 0.072123
+ -- model.language_model.layers.26             rfn_err: 0.361297   max_diff/norm: 0.026389   sqnr:  9.581387   cos_err: 0.068143
+ -- model.language_model.layers.27             rfn_err: 0.371900   max_diff/norm: 0.026752   sqnr:  9.330771   cos_err: 0.072099
+ -- model.language_model.layers.28             rfn_err: 0.385027   max_diff/norm: 0.031265   sqnr:  8.974149   cos_err: 0.077807
+ -- model.language_model.layers.29             rfn_err: 0.385686   max_diff/norm: 0.033116   sqnr:  8.946804   cos_err: 0.078326
+ -- model.language_model.layers.30             rfn_err: 0.372608   max_diff/norm: 0.036168   sqnr:  9.228080   cos_err: 0.072479
+ -- model.language_model.layers.31             rfn_err: 0.370815   max_diff/norm: 0.037506   sqnr:  9.257431   cos_err: 0.071868
+ -- model.language_model.layers.32             rfn_err: 0.383222   max_diff/norm: 0.039377   sqnr:  8.844343   cos_err: 0.077016
+ -- model.language_model.layers.33             rfn_err: 0.397597   max_diff/norm: 0.042869   sqnr:  8.463064   cos_err: 0.081893
+ -- model.language_model.layers.34             rfn_err: 0.405678   max_diff/norm: 0.046411   sqnr:  8.299329   cos_err: 0.083550
+ -- model.language_model.layers.35             rfn_err: 0.410341   max_diff/norm: 0.051805   sqnr:  8.110394   cos_err: 0.087680
+ -- model.language_model.layers.36             rfn_err: 0.424253   max_diff/norm: 0.059759   sqnr:  7.881025   cos_err: 0.091132
+ -- model.language_model.layers.37             rfn_err: 0.455503   max_diff/norm: 0.070775   sqnr:  7.302061   cos_err: 0.104842
+ -- model.language_model.layers.38             rfn_err: 0.456026   max_diff/norm: 0.069764   sqnr:  7.314417   cos_err: 0.105160
+ -- model.language_model.layers.39             rfn_err: 0.452605   max_diff/norm: 0.065892   sqnr:  7.379062   cos_err: 0.104233
+ -- model.language_model.layers.40             rfn_err: 0.465977   max_diff/norm: 0.065230   sqnr:  7.074230   cos_err: 0.111476
+ -- model.language_model.layers.41             rfn_err: 0.479653   max_diff/norm: 0.064433   sqnr:  6.773336   cos_err: 0.119417
+ -- model.language_model.layers.42             rfn_err: 0.479379   max_diff/norm: 0.062143   sqnr:  6.798620   cos_err: 0.119359
+ -- model.language_model.layers.43             rfn_err: 0.481691   max_diff/norm: 0.060335   sqnr:  6.761587   cos_err: 0.121424
+ -- model.language_model.layers.44             rfn_err: 0.479196   max_diff/norm: 0.059504   sqnr:  6.830656   cos_err: 0.120786
+ -- model.language_model.layers.45             rfn_err: 0.485752   max_diff/norm: 0.056067   sqnr:  6.678587   cos_err: 0.126159
+ -- model.language_model.layers.46             rfn_err: 0.494582   max_diff/norm: 0.051266   sqnr:  6.507984   cos_err: 0.132581
+ -- model.language_model.layers.47             rfn_err: 0.493401   max_diff/norm: 0.045915   sqnr:  6.535109   cos_err: 0.131024
+ -- model.language_model.layers.48             rfn_err: 0.507935   max_diff/norm: 0.040488   sqnr:  6.285346   cos_err: 0.138644
+ -- model.language_model.layers.49             rfn_err: 0.513948   max_diff/norm: 0.035247   sqnr:  6.221147   cos_err: 0.139884
+ -- model.language_model.layers.50             rfn_err: 0.524186   max_diff/norm: 0.025817   sqnr:  6.059608   cos_err: 0.143850
+ -- model.language_model.layers.51             rfn_err: 0.502374   max_diff/norm: 0.019339   sqnr:  6.340858   cos_err: 0.132143
+ -- model.language_model.norm                  rfn_err: 0.636095   max_diff/norm: 0.002535   sqnr:  4.339371   cos_err: 0.205111
+ -- A perplexity:  8.15151428
+ -- B perplexity:  6.03986917
+ -- A label in top-K:
+      K = 1: 0.5517
+      K = 2: 0.6661
+      K = 3: 0.7215
+      K = 4: 0.7566
+      K = 5: 0.7808
+ -- B label in top-K:
+      K = 1: 0.5977
+      K = 2: 0.7131
+      K = 3: 0.7696
+      K = 4: 0.8012
+      K = 5: 0.8226
+ -- Top-K agreement, A vs B:
+      K = 1: 0.7750
+      K = 2: 0.4418
+      K = 3: 0.2025
+      K = 4: 0.0803
+      K = 5: 0.0291
+ -- KL divergence (A, B):  0.36057535
+ -- KL divergence (B, A):  0.48665878
+ -- KL divergence (A, B), per-token: median 0.14325857   p90 0.83969820
+ -- KL divergence (A, B), by reference confidence:
+      B top-prob [0.00, 0.25):   9.8% of tokens   mean 0.526014   median 0.377733
+      B top-prob [0.25, 0.50):  22.0% of tokens   mean 0.478987   median 0.292208
+      B top-prob [0.50, 0.75):  20.1% of tokens   mean 0.416285   median 0.192538
+      B top-prob [0.75, 0.95):  18.0% of tokens   mean 0.338972   median 0.099233
+      B top-prob [0.95, 1.00):  30.0% of tokens   mean 0.195358   median 0.008730

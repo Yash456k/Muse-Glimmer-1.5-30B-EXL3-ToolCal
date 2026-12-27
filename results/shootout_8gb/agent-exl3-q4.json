@@ -1,0 +1,16 @@
+{
+  "tasks": 24,
+  "passed": 17,
+  "by_suite": {
+    "terminal": 12,
+    "deepswe": 5
+  },
+  "elapsed_s": 153.16848413599655,
+  "reasoning_effort": "low",
+  "max_tokens": 8192,
+  "max_turns": 16,
+  "mean_tokens": 1768.625,
+  "tool_calls": 117,
+  "tool_errors": 0,
+  "truncated_turns": 0
+}

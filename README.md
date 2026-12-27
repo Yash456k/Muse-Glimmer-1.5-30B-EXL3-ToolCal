@@ -6,7 +6,34 @@ Sub-12 GB OpenEvals [ExLlamaV3](https://github.com/turboderp-org/exllamav3) `1.7
 - **Ultra-compact (`SC-ToolCal 1.88 bpw`, `6.59 GB` GPU / `11.69 GB` OpenEvals 262K):** https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-ToolCal-1.88bpw
 - **OpenEvals Leaderboard Request (#94):** https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/discussions/94
 
-> Note: This repository is a lightweight public showcase with serving configs and verified benchmark numbers. Quantization weights live on Hugging Face.
+> Note: This repository is a lightweight public showcase with serving configs, reproduction steps ([`REPRO.md`](REPRO.md)), and raw benchmark receipts ([`results/`](results/)). Quantization weights live on Hugging Face.
+
+## Apples-to-Apples Sub-8 GB Rival Shootout
+
+All models evaluated with identical GPU weight accounting (embeddings on CPU RAM, vision/metadata excluded), identical `20,470`-prediction WikiText-2 test chunks against the exact same BF16 teacher logits (`meta-models/Muse-Glimmer-1.5-30B`), and identical greedy `temp=0` `96K` `Q4` KV serving (`TabbyAPI@6c24cb59` + `ExLlamaV3 1.7.6` vs `llama.cpp` `fd36a77c`, `q4_0` KV, identical `muse.jinja` template). Raw receipts in [`results/shootout_8gb/`](results/shootout_8gb/).
+
+| Model | GPU Weights (emb CPU) | Wiki2 KL ↓ | Wiki2 Top-1 vs BF16 ↑ | Wiki2 PPL ↓ | `HumanEval` Base (164) ↑ | `HumanEval+` Strict (164) ↑ | 90K Q4 Needle ↑ | Q4 KV Agent-24 (`low`) ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Ours (`1.93 bpw SC-QAD` EXL3, `Q4` KV)** | **`6.285 GiB`** | **`0.3605`** | **`77.59%`** | `8.15` | **`162/164` (`98.8%`)** | **`152/164` (`92.7%`)** | **`8/8` (`20.7s`)** | **`17/24`** (`12/12` TB, `5/12` SWE, `153s`, `0` tool err) |
+| Ours (`1.93 bpw SC-QAD` EXL3, `FP16` KV ctrl) | `6.285 GiB` | `0.3605` | `77.59%` | `8.15` | `159/164` (`97.0%`) | `149/164` (`90.9%`) | n/a | n/a |
+| `verycoololiver` True-8GB GGUF (`7.50 GiB` disk) | `6.946 GiB` (`+709 MB`) | `0.3785` | `77.26%` | **`7.88`** | `155/164` (`94.5%`) | `146/164` (`89.0%`) | `8/8` (`28.3s`) | `16/24` (`9/12` TB, `7/12` SWE, `938s`, `5` tool err) |
+| AtomicChat `7950` GSQ-RCO GGUF (`7.95 GB` disk) | `6.981 GiB` (`+747 MB`) | `0.4003` | `75.88%` | `8.42` | `154/164` (`93.9%`) | `145/164` (`88.4%`) | n/a | n/a |
+| AtomicChat `7460` GSQ-RCO GGUF (`7.46 GB` disk) | `6.613 GiB` (`+352 MB`) | `0.5796` | `71.29%` | `9.54` | `149/164` (`90.9%`) | `138/164` (`84.1%`) | `8/8` (`27.3s`) | `14/24` (`9/12` TB, `5/12` SWE, `971s`, `7` tool err) |
+| `Qwen3.5-9B` `Q4_K_M` GGUF (4-bit 9B rival) | `4.747 GiB` | n/a | n/a | n/a | `152/164` (`92.7%`) | `144/164` (`87.8%`) | `0/8` (`22.5s`) | `3/24` (`3/12` TB, `0/12` SWE, `364s`, `2` tool err) |
+
+*Notes: `HumanEval+` uses pinned EvalPlus `v0.1.10`, greedy `temp=0`, `4,096` output cap, `reasoning_effort=low` (Qwen3.5 uses native thinking without effort levels; `1,045` mean tokens vs `346` for ours). `EXL3 Q4` KV had zero degradation vs `FP16` KV (`+1.83 pts` on both base and strict). Serving ran on 96 GB GPU for throughput across all 6 profiles; see real 8 GB hardware verification below.*
+
+## Real Physical 8 GB GPU Verification (Windows 11 RTX 4060 Laptop)
+
+Measured directly on an **NVIDIA GeForce RTX 4060 Laptop GPU (`8,188 MiB`)** running Windows 11 WDDM (no draft model, `embed_tokens` in CPU RAM, `52/52` decoder layers + `lm_head` on CUDA, `EXL3_AUTOSPLIT_MARGIN_MB=32`). Raw NVML logs in [`results/rtx4060_8gb/`](results/rtx4060_8gb/).
+
+| Session (`1.93 bpw SC-QAD`, RTX 4060 Laptop 8 GB) | Prompt Tokens | KV Cache | NVML Peak VRAM | PyTorch Peak Alloc / Res | Prefill | Decode | Checks |
+|---|---:|---|---:|---:|---:|---:|---|
+| `16K` short session (`chunk=512`) | `2,048` | `Q4` | **`7,594 / 8,188 MiB`** | `6,929 / 7,040 MiB` | **`516.9 tok/s`** | **`17.4 tok/s`** | `52/52` CUDA layers |
+| `32K` short session (`chunk=512`) | `2,048` | `Q4` | **`7,632 / 8,188 MiB`** | `6,989 / 7,078 MiB` | `52.8 tok/s` | **`17.9 tok/s`** | `52/52` CUDA layers |
+| **Filled `32K` long session (`chunk=256`)** | **`31,744`** | **`Q4`** | **`7,958.7 / 8,188 MiB`** | **`6,958.5 / 7,004.0 MiB`** | **`335.0 tok/s`** | **`14.9 tok/s`** | **Needle @ 15.9K PASS, Coding PASS, 0 OOM** |
+
+*Windows 11 WDDM vs Linux 8 GB note: Windows 11 desktop + WDDM reserves ~`1.06 GiB`, leaving `7,106 MiB` (`6.939 GiB`) free to PyTorch (`torch.cuda.mem_get_info`). Set `EXL3_AUTOSPLIT_MARGIN_MB=32` on Windows 8 GB cards so ExLlamaV3's default 256 MiB margin does not reject loads prematurely. On Windows 11 desktop 8 GB, **`32K` Q4 KV** is the verified all-VRAM ceiling (while `6.95+ GiB` GGUFs exceed `7,106 MiB` before KV cache); on headless Linux 8 GB without WDDM overhead, `~96K` Q4 KV fits.*
 
 ## Release Comparison
 

@@ -1,0 +1,16 @@
+{
+  "tasks": 164,
+  "base_passed": 152,
+  "plus_passed": 144,
+  "base_pass_at_1": 0.926829268292683,
+  "plus_pass_at_1": 0.8780487804878049,
+  "elapsed_s": 337.5303857009858,
+  "generation_s": 267.4270741469227,
+  "truncated": 1,
+  "empty": 0,
+  "mean_tokens": 1045.0792682926829,
+  "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+  "reasoning_effort": "low",
+  "max_tokens": 4096,
+  "temperature": 0
+}

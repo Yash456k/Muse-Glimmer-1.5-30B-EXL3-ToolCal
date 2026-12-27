@@ -1,0 +1,25 @@
+{
+  "prompt_tokens": 90185,
+  "depth_by_line_pct": {
+    "25": [
+      true,
+      true
+    ],
+    "50": [
+      true,
+      true
+    ],
+    "75": [
+      true,
+      true
+    ],
+    "90": [
+      true,
+      true
+    ]
+  },
+  "receipts": 4,
+  "code": 4,
+  "elapsed_s": 28.29209802299738,
+  "truncated": false
+}

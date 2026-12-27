@@ -1,0 +1,48 @@
+{
+  "raw": {
+    "ctx_size": 16384,
+    "cache_quant": "fp16",
+    "with_draft": false,
+    "allocated_gib": 6.7384,
+    "reserved_gib": 7.5078,
+    "peak_allocated_gib": 7.3517,
+    "init_allocated_gib": 6.7384,
+    "init_reserved_gib": 7.5078,
+    "fits_8gb": true,
+    "speed_tok_s": 104.3,
+    "speed_tokens": 1536,
+    "speed_elapsed_s": 14.727
+  },
+  "dflash2": {
+    "ctx_size": 16384,
+    "cache_quant": "fp16",
+    "with_draft": true,
+    "allocated_gib": 7.9714,
+    "reserved_gib": 8.8555,
+    "peak_allocated_gib": 8.5847,
+    "init_allocated_gib": 7.9714,
+    "init_reserved_gib": 8.8555,
+    "fits_8gb": false,
+    "speed_tok_s": 124.31,
+    "speed_tokens": 1536,
+    "speed_elapsed_s": 12.357,
+    "draft_acceptance": {
+      "accepted": 1183,
+      "rejected": 4112,
+      "rounds_est": 353,
+      "mean_accepted_per_round": 3.351
+    },
+    "generator_stats": {}
+  },
+  "raw_tok_s": 104.3,
+  "dflash_tok_s": 124.31,
+  "dflash_speedup_x": 1.192,
+  "greedy_exact_match": "6/8",
+  "lossless_parity_passed": false,
+  "draft_acceptance": {
+    "accepted": 1183,
+    "rejected": 4112,
+    "rounds_est": 353,
+    "mean_accepted_per_round": 3.351
+  }
+}

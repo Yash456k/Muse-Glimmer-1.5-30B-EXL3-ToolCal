@@ -1,0 +1,79 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_total_mib": 8188.0,
+  "os": "Windows 11 WDDM",
+  "cuda_mem_get_info_free_mib": 7106.0,
+  "autosplit_margin_mb": 32,
+  "model": "yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw",
+  "embed_tokens": "CPU RAM",
+  "decoder_layers_on_cuda": 52,
+  "lm_head_on_cuda": true,
+  "draft_model": false,
+  "runs": [
+    {
+      "ctx": 16384,
+      "kv": "Q4",
+      "prompt_tokens": 2048,
+      "gen_tokens": 128,
+      "nvml_base_mib": 387,
+      "nvml_load_mib": 7416,
+      "nvml_peak_mib": 7594,
+      "torch_alloc_mib": 6929,
+      "torch_res_mib": 7040,
+      "prefill_tok_s": 516.9,
+      "decode_tok_s": 17.4,
+      "status": "pass"
+    },
+    {
+      "ctx": 32768,
+      "kv": "Q4",
+      "prompt_tokens": 2048,
+      "gen_tokens": 128,
+      "nvml_base_mib": 425,
+      "nvml_load_mib": 7456,
+      "nvml_peak_mib": 7632,
+      "torch_alloc_mib": 6989,
+      "torch_res_mib": 7078,
+      "prefill_tok_s": 52.8,
+      "decode_tok_s": 17.9,
+      "status": "pass",
+      "note": "chunk_size=512"
+    },
+    {
+      "ctx": 32768,
+      "kv": "Q4",
+      "prompt_tokens": 31744,
+      "gen_tokens": 256,
+      "nvml_base_mib": 675.6,
+      "nvml_peak_mib": 7958.7,
+      "torch_alloc_mib": 6958.5,
+      "torch_res_mib": 7004.0,
+      "prefill_tok_s": 335.03,
+      "decode_tok_s": 14.91,
+      "needle_pass": true,
+      "coding_pass": true,
+      "status": "pass",
+      "note": "filled 32K session, chunk_size=256"
+    },
+    {
+      "ctx": 49152,
+      "kv": "Q4",
+      "status": "insufficient_vram_windows_wddm"
+    },
+    {
+      "ctx": 65536,
+      "kv": "Q4",
+      "status": "insufficient_vram_windows_wddm"
+    },
+    {
+      "ctx": 98304,
+      "kv": "Q4",
+      "status": "insufficient_vram_windows_wddm"
+    },
+    {
+      "ctx": 16384,
+      "kv": "FP16",
+      "status": "insufficient_vram_windows_wddm"
+    }
+  ]
+}
