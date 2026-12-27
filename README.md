@@ -10,12 +10,12 @@ Sub-12 GB OpenEvals [ExLlamaV3](https://github.com/turboderp-org/exllamav3) `1.7
 
 ## Release Comparison
 
-| Release | Avg bpw | GPU Weights | Disk Size | OpenEvals 262K Est. | Wiki2 PPL | Wiki2 KL (med / mean) | Wiki2 Top-1 | Agent-24 (2K / 4K) | DFlash-2 Agentic Code |
+| Release | Avg bpw | GPU Weights | Disk Size | OpenEvals 262K Est. | Wiki2 PPL | Wiki2 KL (med / mean) | Wiki2 Top-1 | Agent-24 (`2K` / `4K` / TabbyAPI `xhigh`) | DFlash-2 Agentic Code |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **SC-QAD 1.93 bpw (Recommended)** | 1.93 | **6.75 GB** | 10.41 GB | **11.85 GB** | **8.15** | **0.143 / 0.361** | **77.50%** | 18/24 / **21/24** | **248.2 tok/s (2.36x)** |
-| SC-ToolCal 1.88 bpw (Ultra-compact) | 1.88 | 6.59 GB | 10.25 GB | 11.69 GB | 8.58 | 0.209 / 0.459 | 74.42% | 19/24 / n/a | 222.2 tok/s (2.11x) |
+| **SC-QAD 1.93 bpw (Recommended)** | 1.93 | **6.75 GB** | 10.41 GB | **11.85 GB** | **8.15** | **0.143 / 0.361** | **77.50%** | 18/24 / 21/24 / **23/24** | **248.2 tok/s (2.36x)** |
+| SC-ToolCal 1.88 bpw (Ultra-compact) | 1.88 | 6.59 GB | 10.25 GB | 11.69 GB | 8.58 | 0.209 / 0.459 | 74.42% | 19/24 / n/a / n/a | 222.2 tok/s (2.11x) |
 
-*Agent-24 is an internal benchmark (12 terminal + 12 DeepSWE tasks, greedy `temp=0`, 32K ctx, `reasoning_effort=low`, `seed=0`, ExLlamaV3 + DFlash-2). Not official OpenEvals scores. BF16 teacher WikiText-2 PPL is `6.04`.*
+*Agent-24 is an internal benchmark (12 terminal + 12 DeepSWE tasks). `2K`/`4K` runs use greedy `temp=0`, 32K ctx, `reasoning_effort=low`, ExLlamaV3 + DFlash-2. The TabbyAPI `xhigh` run matches OpenEvals's profile (`TabbyAPI 6c24cb59`, `ExLlamaV3 1.7.6`, 4 slots, 262K FP16 KV, `temp=1.0`, `top_k=20`, `32K` output cap, no drafter). Not official OpenEvals scores. BF16 teacher WikiText-2 PPL is `6.04`.*
 
 ## Recommended Release: SC-QAD 1.93 bpw
 
@@ -30,6 +30,7 @@ Built in two stages while staying 100% compatible with stock ExLlamaV3 `>= 1.7.6
 - **4-Domain Held-Out OOD Val (`131K` tokens):** All-token KL `0.2934 -> 0.2219` (**-24.4%**), Assistant KL `0.0955 -> 0.0667` (**-30.1%**), High-entropy Top-1 `57.30% -> 66.00%` (**+8.70 pts**; code `+10.85 pts`), Harmony special-token Top-1 `90.46% -> 95.57%` (**+5.11 pts**).
 - **Internal Agent-24 (`2,048` max tok/turn):** `16/24` (`12/12` TB, `4/12` SWE, `125.3 tok/s`, 3 `length` cutoffs) -> **`18/24`** (`12/12` TB, `6/12` SWE, `137.9 tok/s`, 1 `length` cutoff, 0 tool errors).
 - **Internal Agent-24 (`4,096` max tok/turn):** `20/24` (`12/12` TB, `8/12` SWE, `140.3 tok/s`, 1 tool error) -> **`21/24` (`87.5%`)** (`12/12` TB, `9/12` SWE, `142.9 tok/s`, 5.62 avg turns, 0 tool errors, 0 parse errors, 0 cutoffs).
+- **OpenEvals-Style TabbyAPI Validation (`TabbyAPI@6c24cb59` + `ExLlamaV3 1.7.6`, 4 x 262K FP16 KV slots, `xhigh`, `temp=1.0`, `top_k=20`, `32K` output cap, no drafter):** **`23/24` (`95.8%`: `12/12` TB, `11/12` SWE)**, **`0` unknown tool calls**, `1` bad tool arg, mean `12,229` output tokens (`8,615` reasoning), `2.40 min/task`; **4/4** concurrent two-turn needle retrieval across `65,745` to `131,596` prompt tokens; `20.54 GiB` startup / **`21.05 GiB`** peak 4-slot VRAM on RTX PRO 6000 Blackwell; native tool probes passed at both `top_k=20` and `top_k=64`.
 - **VRAM (`embed_tokens` in RAM, no draft):**
   - `16,384` ctx FP16 KV: `6.74 GiB` allocated, `7.35 GiB` peak allocated, `7.51 GiB` reserved (fits 8 GB GPUs).
   - `131,072` ctx Q4 KV filled (`130,560` prompt + `256` output tokens, needle `65,252` tokens back): needle **PASS**, `0` CPU decoder offloads, `6.99 GiB` decode peak alloc, `7.24 GiB` prefill peak alloc, `7.31 GiB` PyTorch reserved, `8.05 GiB` total device process VRAM (NVML). Fits 8 GB GPUs comfortably up to ~98K to 100K Q4 KV; fits 12 GB+ GPUs at full 262K context.
@@ -61,7 +62,7 @@ Designed for strict 8 GB VRAM cards at full **262,144 context** (`7.26 GiB` allo
 
 ## Quick Start
 
-Requires **ExLlamaV3 >= 1.7.6** (or TabbyAPI built on ExLlamaV3 >= 1.7.6).
+Requires **ExLlamaV3 >= 1.7.6** and **TabbyAPI >= `6c24cb59`** (the Dec 19 commit adding Muse Glimmer `to=commentary` recipient handling in `GlimmerStreamParser`; older `9c601088` routes `to=commentary` into the tool channel).
 
 ```bash
 # Recommended: SC-QAD 1.93 bpw (6.75 GB GPU, 11.85 GB OpenEvals 262K)
