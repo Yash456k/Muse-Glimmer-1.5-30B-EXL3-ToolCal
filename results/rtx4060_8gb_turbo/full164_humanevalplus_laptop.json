@@ -1,0 +1,194 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "device_mib_rounded": 8188,
+    "os": "Windows 11 WDDM",
+    "driver": "621.01"
+  },
+  "target": "yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw",
+  "engine": "ExLlamaV3 1.7.6",
+  "torch": "2.9.0+cu128",
+  "batch_size": 1,
+  "kv_bits": 4,
+  "prefill_chunk_tokens": 256,
+  "autosplit_margin_mib": 32,
+  "sampling": "greedy",
+  "memory_metric": "NVML sampled whole-device use including other clients. Brief peaks can be missed.",
+  "timing": "Decode excludes prefill and the first emitting batch. Wall covers the whole request. Counts include reasoning, formatting and sampled stops. Pooled rates use total timed tokens divided by total matching seconds.",
+  "runtime": {
+    "context_tokens": 16384,
+    "head": "K=256 approximate, tuned tiled screen and union projection, finite exclusion mask -65504",
+    "decoder_prefetch": false,
+    "assistant": "yash456k/Muse-Glimmer-1.5-30B-assistant-exl3-Win8GB-439MiB",
+    "shard_sha256": "9f37550f29a8288ba01a449860bd1c430705b536c42eedda43dceb3e435d2788",
+    "resident_draft_weights_mib": 439.1359176635742,
+    "swa_rings_mib": 50.0,
+    "pinned_fc_mib": 105.625,
+    "selector_tables_host_mib": 197.3125,
+    "other_pinned_trellises_mib": 116.1875,
+    "proposal_order": [
+      "suffix lookup",
+      "five-layer DFlash-2 on misses"
+    ],
+    "proposal_width": 15,
+    "gate": {
+      "window_drafted_rounds": 3,
+      "mean_accepted_below": 1.8,
+      "single_steps_before_neural_probe": 16
+    }
+  },
+  "evaluation": {
+    "dataset": "HumanEvalPlus v0.1.10",
+    "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+    "evalplus_commit": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+    "base_inputs": 1570,
+    "additional_inputs": 122683,
+    "strict_rule": "Pass both base and additional tests. Timeouts fail.",
+    "answers_per_task": 1,
+    "seed": 0,
+    "reasoning_effort": "low",
+    "output_cap_tokens": 4096,
+    "laptop_truncated": [
+      "HumanEval/145"
+    ],
+    "scores": {
+      "laptop": {
+        "base_passed": 162,
+        "strict_passed": 151,
+        "tasks": 164,
+        "failed_base": [
+          "HumanEval/116",
+          "HumanEval/145"
+        ],
+        "failed_strict": [
+          "HumanEval/32",
+          "HumanEval/55",
+          "HumanEval/76",
+          "HumanEval/91",
+          "HumanEval/99",
+          "HumanEval/104",
+          "HumanEval/113",
+          "HumanEval/116",
+          "HumanEval/132",
+          "HumanEval/141",
+          "HumanEval/145",
+          "HumanEval/151",
+          "HumanEval/163"
+        ],
+        "timeouts": [
+          "HumanEval/163"
+        ]
+      },
+      "server_regraded": {
+        "base_passed": 162,
+        "strict_passed": 151,
+        "tasks": 164,
+        "failed_base": [
+          "HumanEval/93",
+          "HumanEval/145"
+        ],
+        "failed_strict": [
+          "HumanEval/32",
+          "HumanEval/39",
+          "HumanEval/48",
+          "HumanEval/91",
+          "HumanEval/93",
+          "HumanEval/97",
+          "HumanEval/99",
+          "HumanEval/104",
+          "HumanEval/132",
+          "HumanEval/141",
+          "HumanEval/145",
+          "HumanEval/151",
+          "HumanEval/163"
+        ],
+        "timeouts": [
+          "HumanEval/163"
+        ]
+      },
+      "server_original": {
+        "base_passed": 162,
+        "strict_passed": 152,
+        "tasks": 164,
+        "failed_base": [
+          "HumanEval/93",
+          "HumanEval/145"
+        ],
+        "failed_strict": [
+          "HumanEval/32",
+          "HumanEval/48",
+          "HumanEval/91",
+          "HumanEval/93",
+          "HumanEval/97",
+          "HumanEval/99",
+          "HumanEval/104",
+          "HumanEval/132",
+          "HumanEval/141",
+          "HumanEval/145",
+          "HumanEval/151",
+          "HumanEval/163"
+        ],
+        "timeouts": [
+          "HumanEval/163"
+        ]
+      }
+    },
+    "identical_extracted_solutions": 74,
+    "strict_laptop_vs_server_regrade": {
+      "gained": [
+        "HumanEval/39",
+        "HumanEval/48",
+        "HumanEval/93",
+        "HumanEval/97"
+      ],
+      "lost": [
+        "HumanEval/55",
+        "HumanEval/76",
+        "HumanEval/113",
+        "HumanEval/116"
+      ],
+      "net": 0
+    },
+    "comparison": "Regrading the same server answers changed task 39 to a timeout. The same grader produced equal aggregate scores for both answer sets. Hardware, runtime and reasoning limits differed. No full native laptop control."
+  },
+  "rates": {
+    "decode_tokens": 57436,
+    "decode_s": 1876.9629315002821,
+    "decode_tps": 30.60049777013477,
+    "first_tokens": 1143,
+    "first_s": 418.22504469938576,
+    "wall_tokens": 58579,
+    "wall_s": 2295.187976199668,
+    "wall_tps": 25.52252826672353,
+    "cached_prompt_tokens": 0
+  },
+  "proposals": {
+    "accepted": 39685,
+    "proposed": 89265,
+    "drafted_rounds": 5951,
+    "mean_accepted": 6.668627121492186,
+    "probes": 801,
+    "neural": {
+      "rounds": 4921,
+      "accepted": 26113
+    },
+    "lookup": {
+      "rounds": 1030,
+      "accepted": 13572
+    },
+    "fallback_steps": 12943
+  },
+  "verifier_q16": {
+    "verifier_rows": 12771062,
+    "naive_rows": 24375296,
+    "saved_fraction": 0.476065357319148
+  },
+  "memory": {
+    "peak_nvml_mib": 7896.70703125,
+    "peak_temp_c": 94,
+    "min_cuda_free_mib": 0.0,
+    "memory_samples": 142806,
+    "median_sample_ms": 15.585099929012358,
+    "tasks_reporting_zero_free_mib": 71
+  }
+}

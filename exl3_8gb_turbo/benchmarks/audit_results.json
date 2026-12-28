@@ -1,0 +1,87 @@
+{
+  "capture_rows": 576,
+  "first_wrong": 0,
+  "forced_entries": 11520,
+  "forced_changed": 4784,
+  "forced_winner_changed_value": 52,
+  "max_forced_error": 0.015625,
+  "mean_forced_error": 0.0015082887839525938,
+  "splits": [
+    {
+      "prompt": "coding",
+      "k": 256,
+      "position": 28,
+      "stock_vs_stock_first_split": 28,
+      "split_pair_is_recorded_top_two": true,
+      "both_retained_in_recorded_replay": true,
+      "recorded_gap": 0.015625,
+      "max_pair_rescore_error": 0.0
+    },
+    {
+      "prompt": "coding",
+      "k": 512,
+      "position": 28,
+      "stock_vs_stock_first_split": 28,
+      "split_pair_is_recorded_top_two": true,
+      "both_retained_in_recorded_replay": true,
+      "recorded_gap": 0.015625,
+      "max_pair_rescore_error": 0.0
+    },
+    {
+      "prompt": "coding",
+      "k": 1024,
+      "position": 28,
+      "stock_vs_stock_first_split": 28,
+      "split_pair_is_recorded_top_two": true,
+      "both_retained_in_recorded_replay": true,
+      "recorded_gap": 0.015625,
+      "max_pair_rescore_error": 0.0
+    },
+    {
+      "prompt": "tools",
+      "k": 512,
+      "position": 17,
+      "stock_vs_stock_first_split": null,
+      "split_pair_is_recorded_top_two": true,
+      "both_retained_in_recorded_replay": true,
+      "recorded_gap": 0.015625,
+      "max_pair_rescore_error": 0.0
+    },
+    {
+      "prompt": "tools",
+      "k": 1024,
+      "position": 17,
+      "stock_vs_stock_first_split": null,
+      "split_pair_is_recorded_top_two": true,
+      "both_retained_in_recorded_replay": true,
+      "recorded_gap": 0.015625,
+      "max_pair_rescore_error": 0.0
+    },
+    {
+      "prompt": "prose",
+      "k": 512,
+      "position": 66,
+      "stock_vs_stock_first_split": null,
+      "split_pair_is_recorded_top_two": true,
+      "both_retained_in_recorded_replay": true,
+      "recorded_gap": 0.03125,
+      "max_pair_rescore_error": 0.0
+    },
+    {
+      "prompt": "prose",
+      "k": 1024,
+      "position": 66,
+      "stock_vs_stock_first_split": null,
+      "split_pair_is_recorded_top_two": true,
+      "both_retained_in_recorded_replay": true,
+      "recorded_gap": 0.03125,
+      "max_pair_rescore_error": 0.0
+    }
+  ],
+  "repeat_rows": 640,
+  "repeat_wrong": 0,
+  "repeat_native_ties": 1,
+  "compared": 480,
+  "changed_inputs": 474,
+  "max_hidden_delta": 0.6875
+}

@@ -1,0 +1,323 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "device_mib_rounded": 8188,
+    "os": "Windows 11 WDDM",
+    "driver": "621.01"
+  },
+  "target": "yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw",
+  "engine": "ExLlamaV3 1.7.6",
+  "torch": "2.9.0+cu128",
+  "batch_size": 1,
+  "kv_bits": 4,
+  "prefill_chunk_tokens": 256,
+  "autosplit_margin_mib": 32,
+  "sampling": "greedy",
+  "memory_metric": "NVML sampled whole-device use including other clients. Brief peaks can be missed.",
+  "timing": "Decode excludes prefill and the first emitting batch. Wall covers the whole request. Counts include reasoning, formatting and sampled stops. Pooled rates use total timed tokens divided by total matching seconds.",
+  "runtime": {
+    "context_tokens": 16384,
+    "head": "K=256 approximate, tuned tiled screen and union projection, finite exclusion mask -65504",
+    "decoder_prefetch": false,
+    "assistant": "yash456k/Muse-Glimmer-1.5-30B-assistant-exl3-Win8GB-439MiB",
+    "shard_sha256": "9f37550f29a8288ba01a449860bd1c430705b536c42eedda43dceb3e435d2788",
+    "resident_draft_weights_mib": 439.1359176635742,
+    "swa_rings_mib": 50.0,
+    "pinned_fc_mib": 105.625,
+    "selector_tables_host_mib": 197.3125,
+    "other_pinned_trellises_mib": 116.1875,
+    "proposal_order": [
+      "suffix lookup",
+      "five-layer DFlash-2 on misses"
+    ],
+    "proposal_width": 15,
+    "gate": {
+      "window_drafted_rounds": 3,
+      "mean_accepted_below": 1.8,
+      "single_steps_before_neural_probe": 16
+    }
+  },
+  "scope": "One 128-token prefix per workload and arm. The synthetic tool transcript invokes no tools.",
+  "pooled": {
+    "native": {
+      "decode_tokens": 635,
+      "decode_s": 38.184108799905516,
+      "decode_tps": 16.629954710415326,
+      "wall_tps": 14.743389338909127,
+      "peak_mib": 7240.6171875
+    },
+    "ungated": {
+      "decode_tokens": 614,
+      "decode_s": 21.128559199743904,
+      "decode_tps": 29.06019261395932,
+      "wall_tps": 23.5427076819934,
+      "peak_mib": 7358.6171875
+    },
+    "gated": {
+      "decode_tokens": 614,
+      "decode_s": 18.887472499976866,
+      "decode_tps": 32.50831999891738,
+      "wall_tps": 25.607921042112906,
+      "peak_mib": 7358.6171875
+    },
+    "gated_repeat": {
+      "decode_tokens": 614,
+      "decode_s": 19.680637400015257,
+      "decode_tps": 31.19817653870926,
+      "wall_tps": 24.62695227372191,
+      "peak_mib": 7358.6171875
+    }
+  },
+  "workloads": {
+    "cold_python": {
+      "native": {
+        "decode_tokens": 127,
+        "decode_s": 7.2180155999958515,
+        "decode_tps": 17.594863607675354,
+        "wall_tps": 16.723609249621063,
+        "peak_nvml_mib": 7218.6171875,
+        "native_prefix_tokens": 128
+      },
+      "ungated": {
+        "decode_tokens": 124,
+        "decode_s": 3.449753100052476,
+        "decode_tps": 35.94460136817147,
+        "wall_tps": 31.564092776652775,
+        "peak_nvml_mib": 7312.6171875,
+        "native_prefix_tokens": 123
+      },
+      "gated": {
+        "decode_tokens": 124,
+        "decode_s": 3.7929476000135764,
+        "decode_tps": 32.69225232627947,
+        "wall_tps": 29.267932187267203,
+        "peak_nvml_mib": 7296.6171875,
+        "native_prefix_tokens": 123,
+        "accepted": 94,
+        "proposed": 270,
+        "accepted_per_15": 5.222222222222222,
+        "by_source": {
+          "dflash2": {
+            "rounds": 18,
+            "accepted": 94,
+            "proposed": 270
+          },
+          "fallback": {
+            "rounds": 16,
+            "accepted": 0,
+            "proposed": 0
+          }
+        }
+      },
+      "gated_repeat": {
+        "decode_tokens": 124,
+        "decode_s": 3.9420384999830276,
+        "decode_tps": 31.45580643124969,
+        "wall_tps": 28.099252002412932,
+        "peak_nvml_mib": 7314.6171875,
+        "native_prefix_tokens": 123
+      }
+    },
+    "tool_agent": {
+      "native": {
+        "decode_tokens": 127,
+        "decode_s": 7.5031861999304965,
+        "decode_tps": 16.92614265672581,
+        "wall_tps": 14.773362026317354,
+        "peak_nvml_mib": 7238.6171875,
+        "native_prefix_tokens": 128
+      },
+      "ungated": {
+        "decode_tokens": 126,
+        "decode_s": 3.242939699906856,
+        "decode_tps": 38.85363641008156,
+        "wall_tps": 28.1193806551379,
+        "peak_nvml_mib": 7356.6171875,
+        "native_prefix_tokens": 128
+      },
+      "gated": {
+        "decode_tokens": 126,
+        "decode_s": 3.993475499912165,
+        "decode_tps": 31.551464383034606,
+        "wall_tps": 24.18962854557495,
+        "peak_nvml_mib": 7346.6171875,
+        "native_prefix_tokens": 128,
+        "accepted": 82,
+        "proposed": 210,
+        "accepted_per_15": 5.857142857142857,
+        "by_source": {
+          "dflash2": {
+            "rounds": 11,
+            "accepted": 65,
+            "proposed": 165
+          },
+          "fallback": {
+            "rounds": 32,
+            "accepted": 0,
+            "proposed": 0
+          },
+          "ngram": {
+            "rounds": 3,
+            "accepted": 17,
+            "proposed": 45
+          }
+        }
+      },
+      "gated_repeat": {
+        "decode_tokens": 126,
+        "decode_s": 4.2315566999604926,
+        "decode_tps": 29.776275950922834,
+        "wall_tps": 23.063769936795545,
+        "peak_nvml_mib": 7356.6171875,
+        "native_prefix_tokens": 128
+      }
+    },
+    "file_edit": {
+      "native": {
+        "decode_tokens": 127,
+        "decode_s": 7.9776958000147715,
+        "decode_tps": 15.919383639542241,
+        "wall_tps": 14.079662975032507,
+        "peak_nvml_mib": 7240.6171875,
+        "native_prefix_tokens": 128
+      },
+      "ungated": {
+        "decode_tokens": 124,
+        "decode_s": 1.560289799934253,
+        "decode_tps": 79.47241596094845,
+        "wall_tps": 44.758570348356315,
+        "peak_nvml_mib": 7356.6171875,
+        "native_prefix_tokens": 128
+      },
+      "gated": {
+        "decode_tokens": 124,
+        "decode_s": 1.5468309000134468,
+        "decode_tps": 80.16390156087654,
+        "wall_tps": 45.019710367864974,
+        "peak_nvml_mib": 7356.6171875,
+        "native_prefix_tokens": 128,
+        "accepted": 116,
+        "proposed": 180,
+        "accepted_per_15": 9.666666666666666,
+        "by_source": {
+          "dflash2": {
+            "rounds": 7,
+            "accepted": 55,
+            "proposed": 105
+          },
+          "ngram": {
+            "rounds": 5,
+            "accepted": 61,
+            "proposed": 75
+          }
+        }
+      },
+      "gated_repeat": {
+        "decode_tokens": 124,
+        "decode_s": 1.5502707000123337,
+        "decode_tps": 79.98603082610893,
+        "wall_tps": 43.87147084816826,
+        "peak_nvml_mib": 7356.6171875,
+        "native_prefix_tokens": 128
+      }
+    },
+    "jsonl": {
+      "native": {
+        "decode_tokens": 127,
+        "decode_s": 7.683728600037284,
+        "decode_tps": 16.528433864697377,
+        "wall_tps": 12.970611532855104,
+        "peak_nvml_mib": 7240.6171875,
+        "native_prefix_tokens": 128
+      },
+      "ungated": {
+        "decode_tokens": 113,
+        "decode_s": 1.1299295999342576,
+        "decode_tps": 100.00623048247843,
+        "wall_tps": 36.382574940550626,
+        "peak_nvml_mib": 7358.6171875,
+        "native_prefix_tokens": 128
+      },
+      "gated": {
+        "decode_tokens": 113,
+        "decode_s": 1.16787599993404,
+        "decode_tps": 96.75684747899784,
+        "wall_tps": 34.8193440503611,
+        "peak_nvml_mib": 7358.6171875,
+        "native_prefix_tokens": 128,
+        "accepted": 118,
+        "proposed": 150,
+        "accepted_per_15": 11.8,
+        "by_source": {
+          "dflash2": {
+            "rounds": 4,
+            "accepted": 36,
+            "proposed": 60
+          },
+          "ngram": {
+            "rounds": 6,
+            "accepted": 82,
+            "proposed": 90
+          }
+        }
+      },
+      "gated_repeat": {
+        "decode_tokens": 113,
+        "decode_s": 1.2169130999827757,
+        "decode_tps": 92.85790415239956,
+        "wall_tps": 35.233199186421004,
+        "peak_nvml_mib": 7358.6171875,
+        "native_prefix_tokens": 128
+      }
+    },
+    "prose": {
+      "native": {
+        "decode_tokens": 127,
+        "decode_s": 7.8014825999271125,
+        "decode_tps": 16.278957028140592,
+        "wall_tps": 15.741054343473929,
+        "peak_nvml_mib": 7240.6171875,
+        "native_prefix_tokens": 128
+      },
+      "ungated": {
+        "decode_tokens": 127,
+        "decode_s": 11.745646999916062,
+        "decode_tps": 10.81251633059529,
+        "wall_tps": 10.492300458947108,
+        "peak_nvml_mib": 7358.6171875,
+        "native_prefix_tokens": 71
+      },
+      "gated": {
+        "decode_tokens": 127,
+        "decode_s": 8.386342500103638,
+        "decode_tps": 15.14366960309939,
+        "wall_tps": 14.53217873957853,
+        "peak_nvml_mib": 7358.6171875,
+        "native_prefix_tokens": 113,
+        "accepted": 7,
+        "proposed": 135,
+        "accepted_per_15": 0.7777777777777778,
+        "by_source": {
+          "dflash2": {
+            "rounds": 9,
+            "accepted": 7,
+            "proposed": 135
+          },
+          "fallback": {
+            "rounds": 112,
+            "accepted": 0,
+            "proposed": 0
+          }
+        }
+      },
+      "gated_repeat": {
+        "decode_tokens": 127,
+        "decode_s": 8.739858400076628,
+        "decode_tps": 14.531127872607927,
+        "wall_tps": 13.71606101334275,
+        "peak_nvml_mib": 7358.6171875,
+        "native_prefix_tokens": 49
+      }
+    }
+  }
+}

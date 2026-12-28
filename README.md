@@ -8,6 +8,63 @@ Sub-12 GB OpenEvals [ExLlamaV3](https://github.com/turboderp-org/exllamav3) `1.7
 
 > Note: This repository is a lightweight public showcase with serving configs, reproduction steps ([`REPRO.md`](REPRO.md)), and raw benchmark receipts ([`results/`](results/)). Quantization weights live on Hugging Face.
 
+## Windows 11 RTX 4060 Laptop 8 GB Turbo Stack (Head Swap + 439 MiB 5-Layer DFlash-2 + Zero-VRAM SAM Turbo)
+
+The [SC-QAD 1.93 bpw target](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw) ran in two configurations on the same laptop. **16K** paired the [five-layer DFlash-2 assistant](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-assistant-exl3-Win8GB-439MiB) with live suffix lookup. **96K** used [SAM Turbo](sam_turbo/) on the CPU with the neural assistant unloaded. Both used [Head Swap](exl3_8gb_turbo/).
+
+### All 164 coding tasks at 16K
+
+One greedy completion per problem, low reasoning effort and a 4,096-token cap. Strict HumanEval+ requires passing both the base and additional tests. EvalPlus used the HumanEvalPlus v0.1.10 dataset.
+
+| Answers | HumanEval base | Strict HumanEval+ | Truncated |
+|---|---:|---:|---:|
+| **RTX 4060 Laptop, gated hybrid** | **162/164 (98.78%)** | **151/164 (92.07%)** | 1 |
+| Server stock head, regraded alongside the laptop answers | 162/164 | 151/164 | 0 |
+| Server stock head, original archive | 162/164 | 152/164 | 0 |
+
+HumanEval/39 timed out on the server regrade. The laptop gained four strict passes and lost four against that regrade. Only 74 extracted solutions were identical. The hardware, serving software and reasoning limits differed. There was no full 164-task native laptop baseline. [Scoring, timing and memory summary](results/rtx4060_8gb_turbo/full164_humanevalplus_laptop.json)
+
+| Laptop measurement | Tokens | Seconds | Weighted tok/s |
+|---|---:|---:|---:|
+| Decode after first emission | 57,436 | 1,876.963 | **30.60** |
+| Complete requests including prefill and first batches | 58,579 | 2,295.188 | **25.52** |
+
+The target accepted **39,685 of 89,265 proposals** over 5,951 drafted rounds (**6.67/15**) across lookup and DFlash-2. Sampled whole-device usage peaked at **7,897 of 8,188 MiB** and temperature reached 94 °C. CUDA reported zero free MiB on 71 tasks. All 164 finished in one process. The GPU also served desktop clients.
+
+### Five short workloads at 16K
+
+Each row measures 128 generated tokens for one prompt. Decode excludes prefill and the first emitting batch. The last column shows how many consecutive tokens matched native decoding in the two gated runs. The tool transcript was synthetic.
+
+| Workload | Native tok/s | Ungated tok/s | Gated tok/s | Gated repeat tok/s | Matching prefix /128 |
+|---|---:|---:|---:|---:|---:|
+| Cold Python LRU | 17.59 | 35.94 | **32.69** | 31.46 | 123 / 123 |
+| Tool transcript | 16.93 | 38.85 | **31.55** | 29.78 | 128 / 128 |
+| Python file edit | 15.92 | 79.47 | **80.16** | 79.99 | 128 / 128 |
+| JSONL rewrite | 16.53 | 100.01 | **96.76** | 92.86 | 128 / 128 |
+| Creative prose | 16.28 | 10.81 | **15.14** | 14.53 | 113 / 49 |
+
+Pooled gated decode reached 32.51 tok/s against 16.63 native. Prose remained slower than native. The gate tried suffix lookup first and DFlash-2 on misses. After three drafted rounds averaging fewer than 1.8 accepted tokens, the target took 16 single steps before a neural probe. [Five-workload summary](results/rtx4060_8gb_turbo/headswap_dflash2_5task.json)
+
+### 96K Q4 with CPU lookup
+
+The target allocated 98,304 positions. It retrieved **8/8 values** at four depths in a 92,639-token prompt. The cold first batch took **379.31 seconds**. Two rewrites then reused the same cached prefix. Both passed their output checks.
+
+| Request | Prompt tokens | Cached | First batch s | Decode tok/s | Whole request tok/s | Check |
+|---|---:|---:|---:|---:|---:|---|
+| Retrieval | 92,639 | 0 | 379.314 | 29.402 | 0.269 | 8/8 values |
+| Python edit | 92,845 | 92,416 | 3.697 | **58.28** | 29.245 | Passed |
+| JSONL rewrite | 93,143 | 92,416 | 4.981 | **99.49** | 50.267 | 12/12 records |
+
+The SAM and ranking tables used 171.609 MiB of host RAM. Zero VRAM refers to the proposer’s weights and cache. The GPU still verifies proposals. Peak device use was 7,200.62 MiB including setup and 7,102.62 MiB during requests. The 99.49 tok/s result covers one cached rewrite. [96K summary](results/rtx4060_8gb_turbo/96k_sam_turbo_laptop.json)
+
+### Memory placement and package checks
+
+- Windows 11 WDDM, RTX 4060 Laptop GPU, ExLlamaV3 1.7.6, PyTorch 2.9.0+cu128, batch one, Q4 global keys and values, 256-token prefill chunks and `EXL3_AUTOSPLIT_MARGIN_MB=32`. Timings include reasoning, formatting and sampled stops.
+- Head Swap uses a 1-bit GPU screen to pick 256 tokens per position. The GPU rescores the union of the selected rows from 2,565.06 MiB of pinned FP16 host data. A shortlist can miss the native winner. Deduplication reduced verifier row requests by 47.61% at q=16 across the 164-task run.
+- At 16K, the assistant used **439.14 MiB of resident weights plus 50 MiB of sliding-window rings**. The loader pinned `fc`, mapped additional trellises, set `EXL3_DFLASH2_HOST_CB=1` and mapped target input embeddings read-only. Decoder prefetch was off.
+- The [0.1.0 wheel smoke test](results/rtx4060_8gb_turbo/wheel_gpu_smoke.json) matched stock top choices at q=1, 8 and 16 on nested prefixes of 16 activations. Four-layer prefetch completed 24 reads and reproduced four stock tokens. Head Swap reduced live PyTorch allocations by 480.82 MiB while driver-reported free memory fell by 2 MiB.
+- The measured stack used a separate tuned tiled screen, finite exclusion mask and benchmark wrapper. The [reversible adapter](exl3_8gb_turbo/) and [standalone SAM runner](sam_turbo/) expose the components. Their defaults do not reproduce the combined 16K or 96K runs.
+
 ## Apples-to-Apples Sub-8 GB Rival Shootout
 
 All models evaluated with identical GPU weight accounting (embeddings on CPU RAM, vision/metadata excluded), identical `20,470`-prediction WikiText-2 test chunks against the exact same BF16 teacher logits (`meta-models/Muse-Glimmer-1.5-30B`), and identical greedy `temp=0` `96K` `Q4` KV serving (`TabbyAPI@6c24cb59` + `ExLlamaV3 1.7.6` vs `llama.cpp` `fd36a77c`, `q4_0` KV, identical `muse.jinja` template). Raw receipts in [`results/shootout_8gb/`](results/shootout_8gb/).

@@ -1,0 +1,10 @@
+.cpu/
+.ruff_cache/
+__pycache__/
+*.sam
+*.idx
+*.tmp
+*.pyz
+turbo*.manifest.json
+cache/
+notices/

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exl3-8gb-turbo"
+version = "0.1.0"
+description = "Single-GPU Muse inference adapters for ExLlamaV3 1.7.6"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.9"]
+
+[project.optional-dependencies]
+benchmark = ["numpy>=1.26"]
+
+[tool.setuptools]
+packages = ["exl3_8gb_turbo", "exl3_8gb_turbo.benchmarks"]
+package-dir = {exl3_8gb_turbo = "."}
+
+[tool.setuptools.package-data]
+exl3_8gb_turbo = ["screen.cu"]
+"exl3_8gb_turbo.benchmarks" = ["*_results.json"]
+
+[tool.ruff]
+line-length = 108

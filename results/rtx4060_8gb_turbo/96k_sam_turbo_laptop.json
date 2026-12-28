@@ -1,0 +1,113 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "device_mib_rounded": 8188,
+    "os": "Windows 11 WDDM",
+    "driver": "621.01"
+  },
+  "target": "yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw",
+  "engine": "ExLlamaV3 1.7.6",
+  "torch": "2.9.0+cu128",
+  "batch_size": 1,
+  "kv_bits": 4,
+  "prefill_chunk_tokens": 256,
+  "autosplit_margin_mib": 32,
+  "sampling": "greedy",
+  "memory_metric": "NVML sampled whole-device use including other clients. Brief peaks can be missed.",
+  "timing": "Decode excludes prefill and the first emitting batch. Wall covers the whole request. Counts include reasoning, formatting and sampled stops. Pooled rates use total timed tokens divided by total matching seconds.",
+  "runtime": {
+    "context_tokens": 98304,
+    "head": "K=256 approximate, tuned tiled screen and union projection",
+    "neural_drafter": false,
+    "proposer": "SAM Turbo 150, adaptive, CPU",
+    "bank_sha256": "61036ef5b00edb407e48362e0a027d4c4b02d1fae1b0be31575c1d4f0b715721",
+    "index_sha256": "558300361278a7ca8df82e778b400769872919318be87d63828a6657c9647875",
+    "bank_bytes": 154377768,
+    "ranking_bytes": 25567204,
+    "draft_device_bytes": 0,
+    "q4_mib": 351.0,
+    "recurrent_mib": 97.5
+  },
+  "archive_prefix_tokens": 92583,
+  "checks": {
+    "values_correct": 8,
+    "values_total": 8,
+    "offsets_by_depth_percent": {
+      "25": 22436,
+      "50": 45830,
+      "75": 69184,
+      "90": 83222
+    },
+    "needle_results_by_depth_percent": {
+      "25": [
+        true,
+        true
+      ],
+      "50": [
+        true,
+        true
+      ],
+      "75": [
+        true,
+        true
+      ],
+      "90": [
+        true,
+        true
+      ]
+    },
+    "python_edit_passed": true,
+    "jsonl_records_matched": 12,
+    "jsonl_records_expected": 12
+  },
+  "requests": {
+    "needle": {
+      "cached_tokens": 0,
+      "prompt_tokens": 92639,
+      "first_s": 379.31443819997367,
+      "decode_tokens": 102,
+      "decode_s": 3.4691803000168875,
+      "decode_tps": 29.401758103925438,
+      "wall_s": 382.78361849999055,
+      "wall_tps": 0.26908152549376285,
+      "accepted": 61,
+      "rejected": 113,
+      "peak_nvml_mib": 7102.6171875,
+      "proposed": 174
+    },
+    "file_edit": {
+      "cached_tokens": 92416,
+      "prompt_tokens": 92845,
+      "first_s": 3.6970428999047726,
+      "decode_tokens": 215,
+      "decode_s": 3.6889267000369728,
+      "decode_tps": 58.282535133551214,
+      "wall_s": 7.385969599941745,
+      "wall_tps": 29.244637021211627,
+      "accepted": 179,
+      "rejected": 108,
+      "peak_nvml_mib": 7102.6171875,
+      "proposed": 287
+    },
+    "jsonl": {
+      "cached_tokens": 92416,
+      "prompt_tokens": 93143,
+      "first_s": 4.980525700026192,
+      "decode_tokens": 504,
+      "decode_s": 5.065829699975438,
+      "decode_tps": 99.49011906232134,
+      "wall_s": 10.04635540000163,
+      "wall_tps": 50.266985378589936,
+      "accepted": 457,
+      "rejected": 99,
+      "peak_nvml_mib": 7102.6171875,
+      "proposed": 556
+    }
+  },
+  "peak_nvml_mib_including_setup": 7200.6171875,
+  "pooled_cached_edits": {
+    "decode_tokens": 719,
+    "decode_s": 8.754756400012411,
+    "decode_tps": 82.12678538936625
+  }
+}

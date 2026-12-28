@@ -1,0 +1,77 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "device_mib_rounded": 8188,
+    "os": "Windows 11 WDDM",
+    "driver": "621.01"
+  },
+  "target": "yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw",
+  "engine": "ExLlamaV3 1.7.6",
+  "torch": "2.9.0+cu128",
+  "batch_size": 1,
+  "kv_bits": 4,
+  "prefill_chunk_tokens": 256,
+  "autosplit_margin_mib": 32,
+  "sampling": "greedy",
+  "memory_metric": "NVML sampled whole-device use including other clients. Brief peaks can be missed.",
+  "tested_wheel": "exl3_8gb_turbo-0.1.0-py3-none-any.whl",
+  "tested_wheel_sha256": "28bbb27a84865719bac71b49509cf0ece32b1baaa73d72bed69a1ae64f01e801",
+  "passed": true,
+  "context_tokens": 16384,
+  "screen": {
+    "k": 256,
+    "task": "HumanEval/1",
+    "scope": "Nested prefixes of 16 stock activations. Sampled agreement only. Separate from the tuned benchmark wrapper.",
+    "checks": [
+      {
+        "q": 1,
+        "union": 256,
+        "naive": 256,
+        "matches": 1,
+        "shortlist_misses": 0,
+        "rescore_flips": 0,
+        "native_ties": 0
+      },
+      {
+        "q": 8,
+        "union": 1494,
+        "naive": 2048,
+        "matches": 8,
+        "shortlist_misses": 0,
+        "rescore_flips": 0,
+        "native_ties": 0
+      },
+      {
+        "q": 16,
+        "union": 2360,
+        "naive": 4096,
+        "matches": 16,
+        "shortlist_misses": 0,
+        "rescore_flips": 0,
+        "native_ties": 0
+      }
+    ],
+    "closed": true
+  },
+  "prefetch": {
+    "layers": [
+      0,
+      14,
+      28,
+      40
+    ],
+    "slots": 1,
+    "reader_steps": 24,
+    "same_as_stock": true,
+    "closed": true,
+    "failed": false,
+    "tokens_checked": 4
+  },
+  "host_reserve_mib": 1024,
+  "earlier_attempt": "Host memory guard stopped attachment at a 1536 MiB reserve.",
+  "pytorch_live_allocation_reduction_mib": 480.82470703125,
+  "pytorch_reserved_before_mib": 6814.0,
+  "pytorch_reserved_after_mib": 6814.0,
+  "cuda_free_delta_mib": -2.0,
+  "peak_nvml_mib": 7294.6171875
+}
