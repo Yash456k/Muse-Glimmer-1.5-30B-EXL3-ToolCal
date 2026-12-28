@@ -25,5 +25,5 @@
   "prefill_tok_s": 335.03,
   "decode_s": 17.1,
   "decode_tok_s": 14.91,
-  "answer_preview": " to=self<|message|>Review logs, remember passcodes. Critical record: ORBIT-7492-ALPHA.\n\nState exact verification passcode first, then explain briefly how sliding window attention saves KV memory.\n\nNeed output passcode first.<|eom|><|start|>assistant to=user<|message|>ORBIT-7492-A"
+  "scope": "The passcode check succeeded. The original coding flag was false. It does not establish a successful filled-context coding check."
 }

@@ -51,9 +51,9 @@
       "prefill_tok_s": 335.03,
       "decode_tok_s": 14.91,
       "needle_pass": true,
-      "coding_pass": true,
-      "status": "pass",
-      "note": "filled 32K session, chunk_size=256"
+      "coding_pass": false,
+      "status": "needle_pass",
+      "note": "Filled 32K, 256-token chunks. The detailed receipt reports coding_pass=false. The initial sweep summary incorrectly said true. The separate palindrome check lacks a recorded prompt length or cache position."
     },
     {
       "ctx": 49152,

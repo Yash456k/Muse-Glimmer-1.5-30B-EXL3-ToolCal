@@ -21,5 +21,44 @@
   "receipts": 0,
   "code": 0,
   "elapsed_s": 22.460030414164066,
-  "truncated": false
+  "truncated": false,
+  "strict_keyed_fields": 0,
+  "post_hoc_fields_after_removing_station_prefix": 8,
+  "expected": {
+    "25": [
+      "07117b9af2c2",
+      "return (x * 156) ^ 9332"
+    ],
+    "50": [
+      "8f5f0f200059",
+      "return (x * 181) ^ 9657"
+    ],
+    "75": [
+      "4819fb9f9b70",
+      "return (x * 206) ^ 9982"
+    ],
+    "90": [
+      "ce65bcfecc65",
+      "return (x * 221) ^ 10177"
+    ]
+  },
+  "parsed_response": {
+    "S25": [
+      "07117b9af2c2",
+      "return (x * 156) ^ 9332"
+    ],
+    "S50": [
+      "8f5f0f200059",
+      "return (x * 181) ^ 9657"
+    ],
+    "S75": [
+      "4819fb9f9b70",
+      "return (x * 206) ^ 9982"
+    ],
+    "S90": [
+      "ce65bcfecc65",
+      "return (x * 221) ^ 10177"
+    ]
+  },
+  "timing": "Includes prompt calibration, tokenization and generation."
 }

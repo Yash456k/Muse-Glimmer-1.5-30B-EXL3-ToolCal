@@ -1,0 +1,221 @@
+{
+  "weight_mode": "trellis",
+  "steps_completed": 128,
+  "tokens_seen": 2097152,
+  "nan_inf_events": 0,
+  "step0_eval": {
+    "ood_all_tok_kld": 0.29339855909347534,
+    "ood_asst_kld": 0.09549359232187271,
+    "ood_high_H_kld": 0.5529313683509827,
+    "ood_high_H_top1": 0.5729942321777344,
+    "ood_p99_kld": 3.800262689590454,
+    "ood_special_tok_kld": 0.15930239856243134,
+    "ood_special_tok_top1": 0.9045501947402954,
+    "S_sel": 0.26879155077040195,
+    "domains": {
+      "ood_code": {
+        "all_tok_kld": 0.362979918718338,
+        "asst_kld": 0.08857006579637527,
+        "high_H_kld": 0.8711982369422913,
+        "high_H_top1": 0.5347766280174255,
+        "p99_kld": 5.066224575042725,
+        "special_tok_kld": 0.13752643764019012,
+        "special_tok_top1": 0.9058860540390015,
+        "n_tokens": 32552,
+        "n_asst_tokens": 8298,
+        "n_high_H_tokens": 6513,
+        "n_special_tokens": 3177
+      },
+      "ood_prose": {
+        "all_tok_kld": 0.3493227958679199,
+        "asst_kld": 0.3493227958679199,
+        "high_H_kld": 0.4199107587337494,
+        "high_H_top1": 0.5608077049255371,
+        "p99_kld": 3.3934881687164307,
+        "special_tok_kld": null,
+        "special_tok_top1": null,
+        "n_tokens": 32682,
+        "n_asst_tokens": 0,
+        "n_high_H_tokens": 6537,
+        "n_special_tokens": 0
+      },
+      "ood_reasoning": {
+        "all_tok_kld": 0.21236655116081238,
+        "asst_kld": 0.09024487435817719,
+        "high_H_kld": 0.3733217120170593,
+        "high_H_top1": 0.6393846273422241,
+        "p99_kld": 2.764570474624634,
+        "special_tok_kld": 0.39128735661506653,
+        "special_tok_top1": 0.6936026811599731,
+        "n_tokens": 32500,
+        "n_asst_tokens": 11214,
+        "n_high_H_tokens": 6500,
+        "n_special_tokens": 297
+      },
+      "ood_tool": {
+        "all_tok_kld": 0.24942193925380707,
+        "asst_kld": 0.10934335738420486,
+        "high_H_kld": 0.5475292801856995,
+        "high_H_top1": 0.5574808120727539,
+        "p99_kld": 3.2257790565490723,
+        "special_tok_kld": 0.15937012434005737,
+        "special_tok_top1": 0.9185433387756348,
+        "n_tokens": 33181,
+        "n_asst_tokens": 8398,
+        "n_high_H_tokens": 6637,
+        "n_special_tokens": 4174
+      }
+    }
+  },
+  "final_eval": {
+    "step": 128,
+    "tokens_seen": 2097152,
+    "ood_all_tok_kld": 0.22189700603485107,
+    "ood_asst_kld": 0.06670369952917099,
+    "ood_high_H_kld": 0.43301886320114136,
+    "ood_high_H_top1": 0.6600221395492554,
+    "ood_p99_kld": 3.084667921066284,
+    "ood_special_tok_kld": 0.09596418589353561,
+    "ood_special_tok_top1": 0.9556747078895569,
+    "S_sel": 0.20280329324305058,
+    "domains": {
+      "ood_code": {
+        "all_tok_kld": 0.26964887976646423,
+        "asst_kld": 0.0636797621846199,
+        "high_H_kld": 0.6908877491950989,
+        "high_H_top1": 0.6433287262916565,
+        "p99_kld": 4.320333003997803,
+        "special_tok_kld": 0.08486683666706085,
+        "special_tok_top1": 0.9559332728385925,
+        "n_tokens": 32552,
+        "n_asst_tokens": 8298,
+        "n_high_H_tokens": 6513,
+        "n_special_tokens": 3177
+      },
+      "ood_prose": {
+        "all_tok_kld": 0.2819012701511383,
+        "asst_kld": 0.2819012701511383,
+        "high_H_kld": 0.3606221079826355,
+        "high_H_top1": 0.5996634364128113,
+        "p99_kld": 3.0456013679504395,
+        "special_tok_kld": null,
+        "special_tok_top1": null,
+        "n_tokens": 32682,
+        "n_asst_tokens": 0,
+        "n_high_H_tokens": 6537,
+        "n_special_tokens": 0
+      },
+      "ood_reasoning": {
+        "all_tok_kld": 0.16439618170261383,
+        "asst_kld": 0.06285502016544342,
+        "high_H_kld": 0.2870686948299408,
+        "high_H_top1": 0.7058461308479309,
+        "p99_kld": 2.2572245597839355,
+        "special_tok_kld": 0.22527146339416504,
+        "special_tok_top1": 0.8653198480606079,
+        "n_tokens": 32500,
+        "n_asst_tokens": 11214,
+        "n_high_H_tokens": 6500,
+        "n_special_tokens": 297
+      },
+      "ood_tool": {
+        "all_tok_kld": 0.17226918041706085,
+        "asst_kld": 0.07483083009719849,
+        "high_H_kld": 0.3942111134529114,
+        "high_H_top1": 0.6909748315811157,
+        "p99_kld": 2.4123387336730957,
+        "special_tok_kld": 0.0952099934220314,
+        "special_tok_top1": 0.9619070291519165,
+        "n_tokens": 33181,
+        "n_asst_tokens": 8398,
+        "n_high_H_tokens": 6637,
+        "n_special_tokens": 4174
+      }
+    }
+  },
+  "hyperparams": {
+    "effective_batch_tokens": 16384,
+    "micro_batch_seqs": 1,
+    "logit_chunk_size": 256,
+    "kl_weight": 0.65,
+    "jsd_weight": 0.35,
+    "lr_mlp_scale": 0.0003,
+    "lr_attn_scale": 0.00015,
+    "lr_head_scale": 5e-05,
+    "lr_norm": 2e-05,
+    "lr_hybrid_nope": 1e-05,
+    "wd_scale": 0.01,
+    "wd_norm": 0.0,
+    "grad_clip": 0.5,
+    "scale_clamp": 0.05,
+    "loss_scale": 1024.0,
+    "pilot_tokens": 524288
+  },
+  "allocation": {
+    "head_bits": 4.0,
+    "achieved_decoder_bpw": 1.92646,
+    "achieved_decoder_bpw_exact": 1.926462621885157,
+    "decoder_bytes": 6059622400,
+    "head_bytes": 672628736,
+    "fixed_norm_bytes": 16300420,
+    "total_gpu_bytes": 6748551556,
+    "total_gpu_gb": 6.7486,
+    "total_gpu_gib": 6.2851,
+    "openevals_262k_vram_gb": 11.849,
+    "blended_total_kld": 0.079094,
+    "nope_attn_tensors_checked": 65,
+    "module_stats": {
+      "down_proj": {
+        "count": 52,
+        "min": 1.5,
+        "mean": 1.971,
+        "max": 3.0
+      },
+      "gate_proj": {
+        "count": 104,
+        "min": 1.5,
+        "mean": 2.082,
+        "max": 4.0
+      },
+      "k_proj": {
+        "count": 52,
+        "min": 1.5,
+        "mean": 2.49,
+        "max": 4.0
+      },
+      "o_proj": {
+        "count": 52,
+        "min": 1.5,
+        "mean": 2.981,
+        "max": 4.0
+      },
+      "q_proj": {
+        "count": 52,
+        "min": 1.5,
+        "mean": 2.49,
+        "max": 4.0
+      },
+      "up_proj": {
+        "count": 52,
+        "min": 1.5,
+        "mean": 1.673,
+        "max": 2.5
+      },
+      "v_proj": {
+        "count": 52,
+        "min": 1.5,
+        "mean": 2.49,
+        "max": 4.0
+      }
+    }
+  },
+  "blend": {
+    "w_gen": 0.4,
+    "w_tool": 0.6,
+    "sum_s_gen": 2.70680633,
+    "sum_s_tool": 11.30299706,
+    "sum_s_ratio_tool_over_gen": 4.175769,
+    "sum_kld_gen": 0.19113136,
+    "sum_kld_tool": 0.81609327
+  }
+}

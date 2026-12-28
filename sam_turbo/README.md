@@ -53,3 +53,17 @@ python -u sam_turbo_bench.py --run --size 150 --model "$LOOKUP_MODEL" --ctx 1638
 Each prompt runs native greedy twice, live lookup once and ranked adaptive lookup once. A custom `--prompts` file must be a JSON array of nonempty user messages. The runner reports timing and token agreement without printing completions. Exit code 2 means at least one output diverged. Check `equal_to_first_native` before comparing rates on matching outputs.
 
 The project source uses the [Apache 2.0 license](../LICENSE). Corpus inputs retain their respective licenses.
+
+## Windows loose data and 96K mode
+
+The Linux build reads the installed sources, `/usr/share/nodejs/lodash/lodash.js`, `/usr/share/doc/node-lodash/copyright` and `LICENSE.txt` in the CPython standard library. Check these files before building. The manifest includes the Python version. A locally valid build can have different hashes. `bundle.py` intentionally accepts only the reference pair. Keep a different build loose with its own matching manifest and license notices.
+
+Copy `turbo150.sam`, `turbo150.idx`, `turbo150.manifest.json` and `notices/` into this directory on Windows. From the repository root in the [runner environment](../exl3_8gb_turbo/README.md) use the following commands.
+
+```powershell
+python -m pip install zstandard
+python sam_turbo/sam_turbo_bench.py --check --size 150 --model models/target
+python -m exl3_8gb_turbo.cli --mode long96k --bank-dir sam_turbo --output long-frozen.json
+```
+
+The check validates data only. GPU generation separately checks exact engine sources for `generator/ngram.py`, `generator/job.py`, `generator/generator.py` and `model_init.py`. Local modifications can fail this check even with version 1.7.6. For the self-contained live-only run, omit `--bank-dir sam_turbo`. That mode uses the package's live ranker without the frozen frequency index.

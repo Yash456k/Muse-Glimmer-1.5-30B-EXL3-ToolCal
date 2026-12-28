@@ -1,16 +1,41 @@
-# Muse-Glimmer-1.5-30B EXL3-SC Releases
+# Muse Glimmer 1.5 30B · EXL3 for a single GPU
 
-Sub-12 GB OpenEvals [ExLlamaV3](https://github.com/turboderp-org/exllamav3) `1.7.6` quantizations of [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) built for **long-context agentic coding and Harmony tool calling on consumer GPUs**.
+On a Windows 11 RTX 4060 Laptop GPU with 8 GB, the [SC-QAD 1.93 bpw target](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw) ran in two configurations. At **16K**, the [Python runner](exl3_8gb_turbo/) combines an approximate output head, suffix lookup and the [Win8GB DFlash-2 assistant](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-assistant-exl3-Win8GB-439MiB). At **96K**, the runner uses CPU suffix proposals with the assistant unloaded. TabbyAPI integration for the pair is unverified on both Windows and Linux.
 
-- **Recommended (`SC-QAD 1.93 bpw`, `6.75 GB` GPU / `11.85 GB` OpenEvals 262K):** https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw
-- **Ultra-compact (`SC-ToolCal 1.88 bpw`, `6.59 GB` GPU / `11.69 GB` OpenEvals 262K):** https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-ToolCal-1.88bpw
-- **OpenEvals Leaderboard Request (#94):** https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/discussions/94
+## Quick start on Windows
 
-> Note: This repository is a lightweight public showcase with serving configs, reproduction steps ([`REPRO.md`](REPRO.md)), and raw benchmark receipts ([`results/`](results/)). Quantization weights live on Hugging Face.
+Use the [Windows setup](exl3_8gb_turbo/README.md) for the matching CPython 3.12 x64, CUDA 12.8, Torch 2.9.0, ExLlamaV3 1.7.6 wheel and dependencies. From the [source repository](https://github.com/Yash456k/Muse-Glimmer-1.5-30B-EXL3-ToolCal) root, install the package in its subdirectory and download the pinned inputs.
 
-## Windows 11 RTX 4060 Laptop 8 GB Turbo Stack (Head Swap + 439 MiB 5-Layer DFlash-2 + Zero-VRAM SAM Turbo)
+```powershell
+python -m pip install --no-deps .\exl3_8gb_turbo
+hf download yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw --revision 0bc142747684febb100fe0488ad5bbdb05c5d866 --local-dir models/target --exclude "results/*"
+hf download yash456k/Muse-Glimmer-1.5-30B-assistant-exl3-Win8GB-439MiB --revision 91ea6e3cd13b46b3e341a379e0127ff8f66db5e9 --local-dir models/draft
+python -m exl3_8gb_turbo.cli --mode stock --output stock.json
+python -m exl3_8gb_turbo.cli --mode dflash2 --output short.json
+python -m exl3_8gb_turbo.cli --mode long96k --output long.json
+```
 
-The [SC-QAD 1.93 bpw target](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw) ran in two configurations on the same laptop. **16K** paired the [five-layer DFlash-2 assistant](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-assistant-exl3-Win8GB-439MiB) with live suffix lookup. **96K** used [SAM Turbo](sam_turbo/) on the CPU with the neural assistant unloaded. Both used [Head Swap](exl3_8gb_turbo/).
+Run each mode in its own process. For one chat request add `--prompt "Write a Python function that adds two integers."` to the DFlash-2 command. The [reproduction guide](REPRO.md) separates laptop evaluation, a frozen [SAM Turbo](sam_turbo/) option and the Linux server experiments.
+
+### Public package smoke
+
+The [public package run](results/rtx4060_8gb_turbo/public_repro_smoke.json) used the installed wheel's package files and the existing model weights. On an edit prompt, the screened head passed the stock generator's first-step finite check and matched the first 16 native greedy IDs. This is a sample of agreement. A K=256 shortlist can miss the native winner.
+
+| New 128-ID prefix | Decode tok/s | Request tok/s |
+|---|---:|---:|
+| Cold Python LRU | 35.80 | 5.42 |
+| Synthetic tool transcript | 35.44 | 11.49 |
+| Python file edit | 93.71 | 51.36 |
+| JSONL rewrite | 119.74 | 9.70 |
+| Creative prose | 16.68 | 15.95 |
+
+The 16K run peaked at 7,445.33 MiB whole-device NVML. The LRU first batch took 20.16 s. First batches, including any compilation and prefill, can dominate short requests. Four of the five prefixes matched the earlier gated run exactly. Prose diverged. The gate completed fallback and neural recovery on prose. The separate chat check rendered the pinned template and stopped on ID 200008.
+
+With **96K Q4 and live CPU suffixes only**, retrieval scored **8/8** at 92,639 prompt tokens after a 396.07 s cold first batch. The edit and JSONL each reused 92,416 IDs. They reached 58.24 and 92.46 tok/s decode, or 29.91 and 48.29 for the whole requests. All three decoded texts matched the earlier frozen-bank outputs. Peak sampled use was **7,200.62 MiB** including setup.
+
+These are new smoke tests. The 164-task scores below come from the earlier benchmark. Two initial loads stopped at the host-memory guard. The successful smoke used process-local reserves of 512 MiB for stock and 96K, 256 MiB for DFlash-2. These settings left little host headroom and are not general recommendations.
+
+## Earlier laptop measurements
 
 ### All 164 coding tasks at 16K
 
@@ -22,7 +47,7 @@ One greedy completion per problem, low reasoning effort and a 4,096-token cap. S
 | Server stock head, regraded alongside the laptop answers | 162/164 | 151/164 | 0 |
 | Server stock head, original archive | 162/164 | 152/164 | 0 |
 
-HumanEval/39 timed out on the server regrade. The laptop gained four strict passes and lost four against that regrade. Only 74 extracted solutions were identical. The hardware, serving software and reasoning limits differed. There was no full 164-task native laptop baseline. [Scoring, timing and memory summary](results/rtx4060_8gb_turbo/full164_humanevalplus_laptop.json)
+The laptop's 16K is cache capacity. Grading ran on a separate Linux host. The server requested a 1,024-token reasoning budget with four concurrent slots. The direct laptop job had no separate reasoning cap. User messages and reported token counts matched. Complete rendered server IDs were unavailable. Laptop task 145 alone truncated. The server regrade recorded an additional-test failure on task 39. A separate diagnostic reproduced a four-second input timeout on `prime_fib(12)`. Only task 163 carried a suite-level timeout in all three sets. The laptop gained four strict passes and lost four against the regrade. Just 74 extracted programs were identical. [Scoring summary](results/rtx4060_8gb_turbo/full164_humanevalplus_laptop.json) · [Task ledger](results/rtx4060_8gb_turbo/tasks.csv)
 
 | Laptop measurement | Tokens | Seconds | Weighted tok/s |
 |---|---:|---:|---:|
@@ -31,9 +56,11 @@ HumanEval/39 timed out on the server regrade. The laptop gained four strict pass
 
 The target accepted **39,685 of 89,265 proposals** over 5,951 drafted rounds (**6.67/15**) across lookup and DFlash-2. Sampled whole-device usage peaked at **7,897 of 8,188 MiB** and temperature reached 94 °C. CUDA reported zero free MiB on 71 tasks. All 164 finished in one process. The GPU also served desktop clients.
 
+The generation loop took 38m25s including checkpoints and peaked at **94°C**. The complete invocation took 39m25s. Weighted request throughput excludes setup, checkpoints and grading. Timing counts reasoning, formatting and sampled stops. The native laptop control covered only ten paired tasks at **15.32 tok/s** decode. There is no measured full-suite speedup. [Temperature and clock samples](results/rtx4060_8gb_turbo/device_samples.csv)
+
 ### Five short workloads at 16K
 
-Each row measures 128 generated tokens for one prompt. Decode excludes prefill and the first emitting batch. The last column shows how many consecutive tokens matched native decoding in the two gated runs. The tool transcript was synthetic.
+Each row measures 128 generated tokens for one prompt. Decode excludes prefill and the first emitting batch. The last column shows how many consecutive tokens matched native decoding in the two gated runs. The synthetic transcript made no live tool calls. No early stop was used. The passes ran in fixed order with changing clocks and a shared desktop. Both gated passes ran in one process.
 
 | Workload | Native tok/s | Ungated tok/s | Gated tok/s | Gated repeat tok/s | Matching prefix /128 |
 |---|---:|---:|---:|---:|---:|
@@ -43,11 +70,11 @@ Each row measures 128 generated tokens for one prompt. Decode excludes prefill a
 | JSONL rewrite | 16.53 | 100.01 | **96.76** | 92.86 | 128 / 128 |
 | Creative prose | 16.28 | 10.81 | **15.14** | 14.53 | 113 / 49 |
 
-Pooled gated decode reached 32.51 tok/s against 16.63 native. Prose remained slower than native. The gate tried suffix lookup first and DFlash-2 on misses. After three drafted rounds averaging fewer than 1.8 accepted tokens, the target took 16 single steps before a neural probe. [Five-workload summary](results/rtx4060_8gb_turbo/headswap_dflash2_5task.json)
+Ungated was faster on LRU and the transcript. Pooled gated decode reached 32.51 tok/s against 16.63 native. Prose remained slower than native. The gate tried suffix lookup first and DFlash-2 on misses. After three drafted rounds averaging fewer than 1.8 accepted tokens, the target took 16 single steps before a neural probe. [Five-workload summary](results/rtx4060_8gb_turbo/headswap_dflash2_5task.json)
 
 ### 96K Q4 with CPU lookup
 
-The target allocated 98,304 positions. It retrieved **8/8 values** at four depths in a 92,639-token prompt. The cold first batch took **379.31 seconds**. Two rewrites then reused the same cached prefix. Both passed their output checks.
+The original frozen SAM Turbo 150 run allocated 98,304 positions. It retrieved **8/8 values** at four depths in a 92,639-token prompt. The cold first batch took **379.31 seconds**. Two rewrites then reused the same cached prefix. Both passed their output checks.
 
 | Request | Prompt tokens | Cached | First batch s | Decode tok/s | Whole request tok/s | Check |
 |---|---:|---:|---:|---:|---:|---|
@@ -57,40 +84,46 @@ The target allocated 98,304 positions. It retrieved **8/8 values** at four depth
 
 The SAM and ranking tables used 171.609 MiB of host RAM. Zero VRAM refers to the proposer’s weights and cache. The GPU still verifies proposals. Peak device use was 7,200.62 MiB including setup and 7,102.62 MiB during requests. The 99.49 tok/s result covers one cached rewrite. [96K summary](results/rtx4060_8gb_turbo/96k_sam_turbo_laptop.json)
 
+The short and cached rewrite rows use the same 12-record input in two contexts. Short JSONL timed 113 IDs over 1.168 s (96.76 decode, 34.82 whole request). Cached JSONL timed 504 IDs over 5.066 s (99.49 decode, 50.27 whole request). The edit suffix was also reused. Only the long requests received full-output checks. These are individual examples.
+
 ### Memory placement and package checks
 
 - Windows 11 WDDM, RTX 4060 Laptop GPU, ExLlamaV3 1.7.6, PyTorch 2.9.0+cu128, batch one, Q4 global keys and values, 256-token prefill chunks and `EXL3_AUTOSPLIT_MARGIN_MB=32`. Timings include reasoning, formatting and sampled stops.
 - Head Swap uses a 1-bit GPU screen to pick 256 tokens per position. The GPU rescores the union of the selected rows from 2,565.06 MiB of pinned FP16 host data. A shortlist can miss the native winner. Deduplication reduced verifier row requests by 47.61% at q=16 across the 164-task run.
 - At 16K, the assistant used **439.14 MiB of resident weights plus 50 MiB of sliding-window rings**. The loader pinned `fc`, mapped additional trellises, set `EXL3_DFLASH2_HOST_CB=1` and mapped target input embeddings read-only. Decoder prefetch was off.
 - The [0.1.0 wheel smoke test](results/rtx4060_8gb_turbo/wheel_gpu_smoke.json) matched stock top choices at q=1, 8 and 16 on nested prefixes of 16 activations. Four-layer prefetch completed 24 reads and reproduced four stock tokens. Head Swap reduced live PyTorch allocations by 480.82 MiB while driver-reported free memory fell by 2 MiB.
-- The measured stack used a separate tuned tiled screen, finite exclusion mask and benchmark wrapper. The [reversible adapter](exl3_8gb_turbo/) and [standalone SAM runner](sam_turbo/) expose the components. Their defaults do not reproduce the combined 16K or 96K runs.
+- Reversible 0.1.0 checked activations only for the screen. The current CLI releases the packed head, masks excluded logits with −65,504 and uses a tiled sign projection. [Screen timings](results/rtx4060_8gb_turbo/screen_profile.json)
 
-## Apples-to-Apples Sub-8 GB Rival Shootout
+## Server comparison under a weights-only budget
 
-All models evaluated with identical GPU weight accounting (embeddings on CPU RAM, vision/metadata excluded), identical `20,470`-prediction WikiText-2 test chunks against the exact same BF16 teacher logits (`meta-models/Muse-Glimmer-1.5-30B`), and identical greedy `temp=0` `96K` `Q4` KV serving (`TabbyAPI@6c24cb59` + `ExLlamaV3 1.7.6` vs `llama.cpp` `fd36a77c`, `q4_0` KV, identical `muse.jinja` template). Raw receipts in [`results/shootout_8gb/`](results/shootout_8gb/).
+**RTX PRO 6000 Blackwell 96 GB, four 98,304-token slots.** All rival timing and scores come from this server experiment. No rival was timed on the laptop. GPU weights exclude host embeddings, vision, metadata and padding. Even the EXL3 Q4 server started at 9,115 MiB whole-device. These results cannot establish one-slot runtime fit on 8 GB.
 
-| Model | GPU Weights (emb CPU) | Wiki2 KL ↓ | Wiki2 Top-1 vs BF16 ↑ | Wiki2 PPL ↓ | `HumanEval` Base (164) ↑ | `HumanEval+` Strict (164) ↑ | 90K Q4 Needle ↑ | Q4 KV Agent-24 (`low`) ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **Ours (`1.93 bpw SC-QAD` EXL3, `Q4` KV)** | **`6.285 GiB`** | **`0.3605`** | **`77.59%`** | `8.15` | **`162/164` (`98.8%`)** | **`152/164` (`92.7%`)** | **`8/8` (`20.7s`)** | **`17/24`** (`12/12` TB, `5/12` SWE, `153s`, `0` tool err) |
-| Ours (`1.93 bpw SC-QAD` EXL3, `FP16` KV ctrl) | `6.285 GiB` | `0.3605` | `77.59%` | `8.15` | `159/164` (`97.0%`) | `149/164` (`90.9%`) | n/a | n/a |
-| `verycoololiver` True-8GB GGUF (`7.50 GiB` disk) | `6.946 GiB` (`+709 MB`) | `0.3785` | `77.26%` | **`7.88`** | `155/164` (`94.5%`) | `146/164` (`89.0%`) | `8/8` (`28.3s`) | `16/24` (`9/12` TB, `7/12` SWE, `938s`, `5` tool err) |
-| AtomicChat `7950` GSQ-RCO GGUF (`7.95 GB` disk) | `6.981 GiB` (`+747 MB`) | `0.4003` | `75.88%` | `8.42` | `154/164` (`93.9%`) | `145/164` (`88.4%`) | n/a | n/a |
-| AtomicChat `7460` GSQ-RCO GGUF (`7.46 GB` disk) | `6.613 GiB` (`+352 MB`) | `0.5796` | `71.29%` | `9.54` | `149/164` (`90.9%`) | `138/164` (`84.1%`) | `8/8` (`27.3s`) | `14/24` (`9/12` TB, `5/12` SWE, `971s`, `7` tool err) |
-| `Qwen3.5-9B` `Q4_K_M` GGUF (4-bit 9B rival) | `4.747 GiB` | n/a | n/a | n/a | `152/164` (`92.7%`) | `144/164` (`87.8%`) | `0/8` (`22.5s`) | `3/24` (`3/12` TB, `0/12` SWE, `364s`, `2` tool err) |
+| Profile | GPU weights GiB | Wiki KL | Top-1 | PPL | Base /164 | Strict /164 | 90K strict fields | Retrieved values | Agent /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SC-QAD EXL3 Q4 KV | 6.285 | 0.3605 | 77.59% | 8.15 | 162 | 152 | 8/8 | 8/8 | 17 |
+| SC-QAD EXL3 FP16 KV | 6.285 | 0.3605 | 77.59% | 8.15 | 159 | 149 | — | — | — |
+| Oliver True-8GB GGUF | 6.946 | 0.3785 | 77.26% | 7.88 | 155 | 146 | 8/8 | 8/8 | 16 |
+| AtomicChat 7950 GGUF | 6.981 | 0.4003 | 75.88% | 8.42 | 154 | 145 | — | — | — |
+| AtomicChat 7460 GGUF | 6.613 | 0.5796 | 71.29% | 9.54 | 149 | 138 | 8/8 | 8/8 | 14 |
+| Qwen3.5-9B Q4_K_M | 4.747 | — | — | — | 152 | 144 | 0/8 | 8/8 | 3 |
 
-*Notes: `HumanEval+` uses pinned EvalPlus `v0.1.10`, greedy `temp=0`, `4,096` output cap, `reasoning_effort=low` (Qwen3.5 uses native thinking without effort levels; `1,045` mean tokens vs `346` for ours). `EXL3 Q4` KV had zero degradation vs `FP16` KV (`+1.83 pts` on both base and strict). Serving ran on 96 GB GPU for throughput across all 6 profiles; see real 8 GB hardware verification below.*
+**Qwen3.5-9B retrieved 8/8 values and scored 0/8 under strict JSON keys.** It returned `S25`, `S50`, `S75` and `S90` where the scorer expected `25`, `50`, `75` and `90`. The retrieved-values column is a post hoc check stripping only the station prefix. [Parsed response and expected pairs](results/shootout_8gb/needle-qwen.json)
 
-## Real Physical 8 GB GPU Verification (Windows 11 RTX 4060 Laptop)
+The Muse WikiText-2 runs share 20,470 prediction positions and ten BF16 reference hashes. GGUF used F16 KV and EXL3 used independent prefills without persistent KV. Both EXL3 rows reuse the same Wiki measurement. The separate engine `model_diff` pipeline measured 77.50% top-1. Qwen used its native template, tokenizer and thinking mode. Prompts were calibrated per profile. Needle times include calibration, tokenization and generation. Serving used TabbyAPI and llama.cpp with different Q4 formats plus an EXL3 FP16 control.
 
-Measured directly on an **NVIDIA GeForce RTX 4060 Laptop GPU (`8,188 MiB`)** running Windows 11 WDDM (no draft model, `embed_tokens` in CPU RAM, `52/52` decoder layers + `lm_head` on CUDA, `EXL3_AUTOSPLIT_MARGIN_MB=32`). Raw NVML logs in [`results/rtx4060_8gb/`](results/rtx4060_8gb/).
+With HumanEvalPlus v0.1.10 and EvalPlus `26d6d00bb1fd0fa37f39c99d5290da67891d1c5e`, Q4 gained three net passes over FP16 on each suite (+1.83 points). Strict gained 76, 95, 116 and 118 and lost 97. One greedy run cannot establish equivalence. Oliver had lower Wiki PPL and passed 7/12 SWE tasks versus 5/12 for EXL3. Average generated tokens per agent task differed (1,769 EXL3, 6,772 Oliver). Agent time includes those behavioral differences. [Protocol, budgets and timing summaries](results/shootout_8gb/SHOOTOUT_SUMMARY.md)
 
-| Session (`1.93 bpw SC-QAD`, RTX 4060 Laptop 8 GB) | Prompt Tokens | KV Cache | NVML Peak VRAM | PyTorch Peak Alloc / Res | Prefill | Decode | Checks |
-|---|---:|---|---:|---:|---:|---:|---|
-| `16K` short session (`chunk=512`) | `2,048` | `Q4` | **`7,594 / 8,188 MiB`** | `6,929 / 7,040 MiB` | **`516.9 tok/s`** | **`17.4 tok/s`** | `52/52` CUDA layers |
-| `32K` short session (`chunk=512`) | `2,048` | `Q4` | **`7,632 / 8,188 MiB`** | `6,989 / 7,078 MiB` | `52.8 tok/s` | **`17.9 tok/s`** | `52/52` CUDA layers |
-| **Filled `32K` long session (`chunk=256`)** | **`31,744`** | **`Q4`** | **`7,958.7 / 8,188 MiB`** | **`6,958.5 / 7,004.0 MiB`** | **`335.0 tok/s`** | **`14.9 tok/s`** | **Needle @ 15.9K PASS, Coding PASS, 0 OOM** |
+## Stock head on Windows 11
 
-*Windows 11 WDDM vs Linux 8 GB note: Windows 11 desktop + WDDM reserves ~`1.06 GiB`, leaving `7,106 MiB` (`6.939 GiB`) free to PyTorch (`torch.cuda.mem_get_info`). Set `EXL3_AUTOSPLIT_MARGIN_MB=32` on Windows 8 GB cards so ExLlamaV3's default 256 MiB margin does not reject loads prematurely. On Windows 11 desktop 8 GB, **`32K` Q4 KV** is the verified all-VRAM ceiling (while `6.95+ GiB` GGUFs exceed `7,106 MiB` before KV cache); on headless Linux 8 GB without WDDM overhead, `~96K` Q4 KV fits.*
+With all 52 decoder layers and the head on CUDA, host embeddings and no draft, 32K was the largest successful Q4 cache in this [Windows sweep](results/rtx4060_8gb/rtx4060_8gb_sweep.json). The same sweep flagged 48K, 64K and 96K Q4 and 16K FP16 as insufficient. The 7,106 MiB initially free describes one desktop state. The separate Linux 131K Q4 test reached 8.0547 GiB process use and failed its 8 GiB gate. A 96K stock Linux fit on 8 GB is an estimate.
+
+| Q4 capacity | Prompt | NVML peak MiB | Prefill tok/s | Decode tok/s | Check |
+|---|---:|---:|---:|---:|---|
+| 16K | 2,048 | 7,594 | 516.9 | 17.4 | Short generation |
+| 32K | 2,048 | 7,632 | 52.8 | 17.9 | Short generation |
+| 32K | 31,744 | 7,958.7 | 335.03 | 14.91 | Passcode at token 15,861 retrieved |
+
+The [filled receipt](results/rtx4060_8gb/rtx4060_8gb_filled32k.json) records `needle_pass=true` and `coding_pass=false`. The earlier sweep summary incorrectly marked both true. A [separate palindrome check](results/rtx4060_8gb/rtx4060_8gb_coding32k.json) passed but lacks prompt length, cache position and run identity. Output continued beyond the turn marker. A successful filled-context coding check remains unproven.
 
 ## Release Comparison
 
@@ -101,12 +134,16 @@ Measured directly on an **NVIDIA GeForce RTX 4060 Laptop GPU (`8,188 MiB`)** run
 
 *Agent-24 is an internal benchmark (12 terminal + 12 DeepSWE tasks). `2K`/`4K` runs use greedy `temp=0`, 32K ctx, `reasoning_effort=low`, ExLlamaV3 + DFlash-2. The TabbyAPI `xhigh` run matches OpenEvals's profile (`TabbyAPI 6c24cb59`, `ExLlamaV3 1.7.6`, 4 slots, 262K FP16 KV, `temp=1.0`, `top_k=20`, `32K` output cap, no drafter). Not official OpenEvals scores. BF16 teacher WikiText-2 PPL is `6.04`.*
 
-## Recommended Release: SC-QAD 1.93 bpw
 
-Built in two stages while staying 100% compatible with stock ExLlamaV3 `>= 1.7.6` and TabbyAPI:
+The 17/24, 21/24 and 23/24 Agent results used different output caps, caches, draft settings and sampling. The 23/24 validation also recorded one heuristic reasoning-pattern flag. The DFlash-2 rates in this release table use Honkware on Blackwell.
 
-1. **Blended EXL3-SC PTQ (`6.75 GB` GPU):** `40/60` general + multi-turn Harmony tool-calling sensitivity blend, `lm_head` pinned to `4 bpw` (`H4`), all 13 Global NoPE attention layers (65 projections) pinned to `>= 3.0 bpw`, `mul1` codebook, and a 4-bit vision tower.
-2. **Zero-Byte Trellis-Native Scale & Norm QAD (`+0 B`):** Logit KL + JSD distillation against the BF16 teacher over `2.10M` decontaminated tokens (coding, Harmony tool use, prose, and math reasoning). Updates only the existing EXL3 Hadamard scales (`suh`/`svh`) and RMSNorm weights (`0` extra bytes; all 720 trellis tensors, `lm_head`, `embed_tokens`, and 1,718 vision tensors stay bit-identical to Stage A PTQ).
+## SC-QAD training and validation
+
+The decoder trellis averages **1.92646 bpw**. The separate output head uses four bits and the input embedding is BF16. The GPU weight budget is 6,748,551,556 bytes. The 11.85 GB OpenEvals estimate at 262K excludes a separate draft. The 10.41 GB checkpoint includes other tensors.
+
+Stage A used a 40/60 blend of general and Harmony tool-calling sensitivity, a `mul1` codebook, a 4-bit vision tower and a 3-bit floor for 65 global NoPE projections. Stage B trained existing scales and norms against the BF16 teacher using KL and JSD over 2,097,152 tokens in 128 steps. The [export check](results/qad/export_integrity.json) found zero bytes added and no digest differences across 720 trellises, 1,718 vision tensors and four frozen head tensors.
+
+The [QAD corpus scan](results/qad/leak_audit.json) included all 164 HumanEval tasks. Filters used case-folded ten-word and thirteen-code-token matches, selected five-word phrases, entry points, benchmark IDs and repository exclusions. The decoded audit passed and found no train/validation shingle overlap. These checks cover the sampled QAD corpus only. Base pretraining exposure remains unknown. [Allocation and held-out metrics](results/qad/validation.json)
 
 ### SC-QAD 1.93 bpw vs Stage A PTQ (`6.75 GB` GPU)
 
@@ -114,14 +151,14 @@ Built in two stages while staying 100% compatible with stock ExLlamaV3 `>= 1.7.6
 - **4-Domain Held-Out OOD Val (`131K` tokens):** All-token KL `0.2934 -> 0.2219` (**-24.4%**), Assistant KL `0.0955 -> 0.0667` (**-30.1%**), High-entropy Top-1 `57.30% -> 66.00%` (**+8.70 pts**; code `+10.85 pts`), Harmony special-token Top-1 `90.46% -> 95.57%` (**+5.11 pts**).
 - **Internal Agent-24 (`2,048` max tok/turn):** `16/24` (`12/12` TB, `4/12` SWE, `125.3 tok/s`, 3 `length` cutoffs) -> **`18/24`** (`12/12` TB, `6/12` SWE, `137.9 tok/s`, 1 `length` cutoff, 0 tool errors).
 - **Internal Agent-24 (`4,096` max tok/turn):** `20/24` (`12/12` TB, `8/12` SWE, `140.3 tok/s`, 1 tool error) -> **`21/24` (`87.5%`)** (`12/12` TB, `9/12` SWE, `142.9 tok/s`, 5.62 avg turns, 0 tool errors, 0 parse errors, 0 cutoffs).
-- **OpenEvals-Style TabbyAPI Validation (`TabbyAPI@6c24cb59` + `ExLlamaV3 1.7.6`, 4 x 262K FP16 KV slots, `xhigh`, `temp=1.0`, `top_k=20`, `32K` output cap, no drafter):** **`23/24` (`95.8%`: `12/12` TB, `11/12` SWE)**, **`0` unknown tool calls**, `1` bad tool arg, mean `12,229` output tokens (`8,615` reasoning), `2.40 min/task`; **4/4** concurrent two-turn needle retrieval across `65,745` to `131,596` prompt tokens; `20.54 GiB` startup / **`21.05 GiB`** peak 4-slot VRAM on RTX PRO 6000 Blackwell; native tool probes passed at both `top_k=20` and `top_k=64`.
-- **VRAM (`embed_tokens` in RAM, no draft):**
-  - `16,384` ctx FP16 KV: `6.74 GiB` allocated, `7.35 GiB` peak allocated, `7.51 GiB` reserved (fits 8 GB GPUs).
-  - `131,072` ctx Q4 KV filled (`130,560` prompt + `256` output tokens, needle `65,252` tokens back): needle **PASS**, `0` CPU decoder offloads, `6.99 GiB` decode peak alloc, `7.24 GiB` prefill peak alloc, `7.31 GiB` PyTorch reserved, `8.05 GiB` total device process VRAM (NVML). Fits 8 GB GPUs comfortably up to ~98K to 100K Q4 KV; fits 12 GB+ GPUs at full 262K context.
+- **OpenEvals-Style TabbyAPI Validation (`TabbyAPI@6c24cb59` + `ExLlamaV3 1.7.6`, 4 x 262K FP16 KV slots, `xhigh`, `temp=1.0`, `top_k=20`, `32K` output cap, no drafter):** **`23/24` (`95.8%`: `12/12` TB, `11/12` SWE)**, **`0` unknown tool calls**, `1` bad tool arg, mean `12,229` output tokens (`8,615` reasoning), `2.40 min/task`. **4/4** concurrent two-turn needle retrieval across `65,745` to `131,596` prompt tokens. `20.54 GiB` startup / **`21.05 GiB`** peak 4-slot VRAM on RTX PRO 6000 Blackwell. Native tool probes passed at both `top_k=20` and `top_k=64`.
+- **Memory with host embeddings and no draft**
+  - The Linux 16K FP16 probe recorded 6.74 GiB allocated, 7.35 GiB peak allocated and 7.51 GiB reserved. The Windows stock sweep flagged this profile as insufficient.
+  - The [Linux 131K Q4 probe](results/filled_vram_qad_675gb.json) retrieved the needle at 8.0547 GiB process use, beyond the 8 GiB gate.
 
 ### DFlash-2 Speculative Decoding (`SC-QAD 1.93 bpw`)
 
-Measured with `exllamav3 eval/spec_decode.py -cs 65536 -tokens 512` (greedy) using [`Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw`](https://huggingface.co/Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw) on RTX PRO 6000 Blackwell:
+The server benchmark used `exllamav3 eval/spec_decode.py -cs 65536 -tokens 512` (greedy) with [`Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw`](https://huggingface.co/Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw) on RTX PRO 6000 Blackwell.
 
 | Category | Baseline | DFlash-2 (greedy) | Speedup | Accepted / Draft |
 |---|---:|---:|---:|---:|
@@ -136,7 +173,8 @@ Measured with `exllamav3 eval/spec_decode.py -cs 65536 -tokens 512` (greedy) usi
 
 ## Ultra-Compact Release: SC-ToolCal 1.88 bpw
 
-Designed for strict 8 GB VRAM cards at full **262,144 context** (`7.26 GiB` allocated / `7.88 GiB` peak allocated with Q4 KV, `embed_tokens` in RAM).
+The 262,144-position Q4 profile is experimental. The allocation probe recorded **7.26 GiB allocated, 7.88 GiB peak allocated and 8.0352 GiB PyTorch reserved** (7.2636 and 7.8769 before rounding). Its heuristic allowed up to 8.05 GiB reserved. A filled physical 8 GB run remains unverified.
+
 
 - **Footprint:** `5.92 GB` text decoder (`1.88 bpw`) + `0.67 GB` `lm_head` (`4 bpw`, H4) = **`6.59 GB` GPU weights** (`10.25 GB` on disk with `2.69 GB` BF16 `embed_tokens` and `0.97 GB` 4-bit vision tower).
 - **Calibration:** `224 x 2048` interleaved self-sampled general + multi-turn Harmony tool-calling trajectories (`0` fallbacks).
@@ -144,33 +182,14 @@ Designed for strict 8 GB VRAM cards at full **262,144 context** (`7.26 GiB` allo
 - **WikiText-2 (`10 x 2048`):** PPL `8.58`, Top-1 `74.42%`, KL median `0.209` / mean `0.459` / p90 `1.041`.
 - **DFlash-2:** Agentic code `105.49 -> 222.17 tok/s` (`2.11x`), Agentic curl `104.06 -> 165.94 tok/s` (`1.59x`).
 
-## Quick Start
+## TabbyAPI profiles and other downloads
 
-Requires **ExLlamaV3 >= 1.7.6** and **TabbyAPI >= `6c24cb59`** (the Dec 19 commit adding Muse Glimmer `to=commentary` recipient handling in `GlimmerStreamParser`; older `9c601088` routes `to=commentary` into the tool channel).
+The [server reproduction](REPRO.md) uses TabbyAPI `6c24cb59` with ExLlamaV3 1.7.6. For the [example configurations](configs/), launch from the directory containing `./models` and use the exact model names in the YAML. If using the quick-start download directories, adjust the YAML names to match them. These examples are pending hardware validation.
 
-```bash
-# Recommended: SC-QAD 1.93 bpw (6.75 GB GPU, 11.85 GB OpenEvals 262K)
-hf download yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw \
-  --local-dir ./models/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw
+- [Windows stock starting point](configs/tabbyapi_8gb_qad_193bpw.yml) uses one 16K Q4 slot, 256-token chunks and drafting disabled.
+- [Experimental ToolCal capacity probe](configs/tabbyapi_8gb_262k.yml) requests 262K Q4 on the [1.88 bpw sibling](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-ToolCal-1.88bpw). PyTorch reserved 8.0352 GiB.
+- The [QAD](configs/tabbyapi_12gb_qad_193bpw_dflash2.yml) and [ToolCal](configs/tabbyapi_12gb_dflash2.yml) FP16 examples load Honkware. Capacity at 12 GB with the separate draft is unverified. OpenEvals estimates exclude draft memory and the 21.05 GiB four-slot measurement used no draft.
 
-# Optional ultra-compact: SC-ToolCal 1.88 bpw (6.59 GB GPU, fits 8 GB @ 262K Q4)
-hf download yash456k/Muse-Glimmer-1.5-30B-exl3-SC-ToolCal-1.88bpw \
-  --local-dir ./models/Muse-Glimmer-1.5-30B-exl3-SC-ToolCal-1.88bpw
+## Credits and license
 
-# Optional DFlash-2 draft model (up to 2.36x speedup on agentic code)
-hf download Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw \
-  --local-dir ./models/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw
-```
-
-Ready-to-use TabbyAPI configs are in [`configs/`](configs/):
-- [`configs/tabbyapi_8gb_qad_193bpw.yml`](configs/tabbyapi_8gb_qad_193bpw.yml): `SC-QAD 1.93 bpw` on 8 GB GPUs (`96K` ctx, `cache_mode: Q4`)
-- [`configs/tabbyapi_12gb_qad_193bpw_dflash2.yml`](configs/tabbyapi_12gb_qad_193bpw_dflash2.yml): `SC-QAD 1.93 bpw` on >= 12 GB GPUs (`262K` ctx, `cache_mode: FP16`, DFlash-2 drafting)
-- [`configs/tabbyapi_8gb_262k.yml`](configs/tabbyapi_8gb_262k.yml): `SC-ToolCal 1.88 bpw` on 8 GB GPUs at full `262K` context (`cache_mode: Q4`)
-- [`configs/tabbyapi_12gb_dflash2.yml`](configs/tabbyapi_12gb_dflash2.yml): `SC-ToolCal 1.88 bpw` on >= 12 GB GPUs (`262K` ctx, `cache_mode: FP16`, DFlash-2 drafting)
-
-## Credits & License
-
-Apache 2.0 (see [`LICENSE`](LICENSE)). Credits:
-- Base model: [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
-- Runtime & quantization engine: [`turboderp-org/exllamav3`](https://github.com/turboderp-org/exllamav3)
-- DFlash-2 draft model: [`Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw`](https://huggingface.co/Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw)
+Meta provided the [base model](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) and [five-layer assistant](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant). [ExLlamaV3](https://github.com/turboderp-org/exllamav3) supplies the runtime and quantization engine. The [leaderboard request](https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/discussions/94) is separate from the internal tests. See [Apache License 2.0](LICENSE) and the [Muse usage policy](https://huggingface.co/yash456k/Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw/blob/main/USAGE_POLICY.md).

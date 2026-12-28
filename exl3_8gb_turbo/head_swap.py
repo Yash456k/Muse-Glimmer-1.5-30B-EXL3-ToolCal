@@ -21,8 +21,10 @@ class CompactLogits:
     values: torch.Tensor
     unique_rows: int
 
-    def dense(self, width: int) -> torch.Tensor:
-        out = self.values.new_full((*self.values.shape[:-1], width), -torch.inf)
+    def dense(self, width: int, *, excluded: float = -65504.0) -> torch.Tensor:
+        # Job.receive_logits validates the entire first row, even for greedy decoding.
+        # Leave invalid retained scores untouched so the engine still rejects them.
+        out = self.values.new_full((*self.values.shape[:-1], width), excluded)
         return out.scatter_(-1, self.ids, self.values)
 
     def argmax(self) -> torch.Tensor:
@@ -209,7 +211,7 @@ class HeadSwap:
         ):
             return self.native(x, params, out_dtype)
         width = self.head.out_features_unpadded if self.head.trim_padded_out else self.head.out_features
-        return self.compact(x, params, out_dtype).dense(width)
+        return self.compact(x, params, out_dtype).dense(width, excluded=-torch.inf if self.mode == "draft" else -65504.0)
 
 
 class DenseScreen:

@@ -42,6 +42,7 @@ def _nvrtc():
 def compile_screen(nv, arch):
     """Compile without a driver, also usable for offline build checks."""
     code = Path(__file__).with_name("screen.cu").read_bytes()
+    code += b"\n" + Path(__file__).with_name("tiled16.cu").read_bytes()
     prog = P()
     _check(nv.nvrtcCreateProgram(C.byref(prog), code, b"screen.cu", 0, None, None))
     try:
@@ -70,7 +71,7 @@ class Kernels:
         self.functions = {}
         _check(self.driver.cuModuleLoadData(C.byref(self.module), binary))
         try:
-            for name in ("pack", "lut", "score", "fix_ties", "project"):
+            for name in ("pack", "lut", "score", "tiled_score", "fix_ties", "project"):
                 function = P()
                 _check(self.driver.cuModuleGetFunction(C.byref(function), self.module, name.encode()))
                 self.functions[name] = function
@@ -83,7 +84,7 @@ class Kernels:
             _check(self.driver.cuModuleUnload(self.module))
             self.module = None
 
-    def launch(self, name, grid, *args):
+    def launch(self, name, grid, *args, threads=256):
         if not self.module or torch.cuda.current_device() != self.device.index:
             raise RuntimeError("Wrong or closed CUDA context")
         params = []
@@ -97,7 +98,7 @@ class Kernels:
         pointers = (P * len(params))(*(C.addressof(p) for p in params))
         stream = P(torch.cuda.current_stream(self.device).cuda_stream)
         _check(
-            self.driver.cuLaunchKernel(self.functions[name], *grid, 1, 256, 1, 1, 0, stream, pointers, None)
+            self.driver.cuLaunchKernel(self.functions[name], *grid, 1, threads, 1, 1, 0, stream, pointers, None)
         )
 
 

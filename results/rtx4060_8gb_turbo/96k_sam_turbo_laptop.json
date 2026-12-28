@@ -58,7 +58,8 @@
     },
     "python_edit_passed": true,
     "jsonl_records_matched": 12,
-    "jsonl_records_expected": 12
+    "jsonl_records_expected": 12,
+    "python_edit_test": "def check(candidate):\n    rows=[Event('a','B',3,utc_now()),Event('b','A',12,utc_now(),True),Event('c','B',7,utc_now(),True)]\n    assert isinstance(candidate([]), defaultdict)\n    assert candidate(iter(rows))=={'B':[rows[0],rows[2]],'A':[rows[1]]}\n    assert format_report(iter(rows))=='customer,count,total_ms,failed\\nA,1,12,1\\nB,2,10,1'\n    assert format_report([])=='customer,count,total_ms,failed'\n    assert utc_now().tzinfo==timezone.utc\n"
   },
   "requests": {
     "needle": {
@@ -109,5 +110,21 @@
     "decode_tokens": 719,
     "decode_s": 8.754756400012411,
     "decode_tps": 82.12678538936625
+  },
+  "archive_lines": 4491,
+  "prefix_sha256_utf8": "b835f93ed36265cf2c484f7dd947e2fdab8fa3cda156c69a9fc621da6559db9f",
+  "request_hashes": {
+    "needle": {
+      "suffix_sha256_utf8": "56cfb0deb0b1012320ffc46bfecf8b8f1a7d2f83d3a02064c4e6c9733f4ef3c6",
+      "output_sha256_utf8": "0e60738b3d20c75e7d1e6c9c6a1dfffb3aa4ef839694f56efd65f22ac28c3d4a"
+    },
+    "file_edit": {
+      "suffix_sha256_utf8": "7d4cd62b66ad4c9e570de66cc92278a6748fdcbb5de9d60bb2dd0d2227b8c3ee",
+      "output_sha256_utf8": "1e3ef4c8e17262ccd25aa46cca9f09b2a51834a9e0e56e8433a419ccda77337b"
+    },
+    "jsonl": {
+      "suffix_sha256_utf8": "e6ac4bb0710abfe0a167ce8c88341d1624dc928c044b57e4bc6763711784fdac",
+      "output_sha256_utf8": "5b63eddb1927fd38222979aff4dc0815706a54318d076e92556362fce63d1f70"
+    }
   }
 }

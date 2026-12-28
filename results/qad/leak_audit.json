@@ -1,0 +1,109 @@
+{
+  "benchmark_code_shingles_loaded": 2721259,
+  "benchmark_entry_points_loaded": 1732,
+  "benchmark_rows": {
+    "humaneval": 164,
+    "livecodebench": 1055,
+    "mbpp": 974,
+    "wikitext2": 44836
+  },
+  "benchmark_text_shingles_loaded": 2275069,
+  "decoded_safetensors_audit": {
+    "deepswe_repo_hits": 0,
+    "errors": [],
+    "gptoss_marker_hits": 0,
+    "inter_tranche_code_shingle_overlap": 0,
+    "inter_tranche_text_shingle_overlap": 0,
+    "passed": true,
+    "train_val_shingle_overlap": 0
+  },
+  "deepswe_denylist": {
+    "added_from_snapshot": 0,
+    "repo_count": 91,
+    "sha256": "fd81ebb986d8fd7fef39eaf9679efb29b31f9c9acb4f95ad41b5da6f333e3fe9",
+    "source": "remote"
+  },
+  "deepswe_repo_count": 91,
+  "inter_tranche_code_shingle_overlap": 0,
+  "inter_tranche_text_shingle_overlap": 0,
+  "local_sources_scanned_count": 5,
+  "offline_smoke": false,
+  "passed": true,
+  "train_code_shingles": 1157896,
+  "train_rejections_by_domain": {
+    "code": {
+      "banned_url_in_text": 40,
+      "benchmark_code_shingle": 310,
+      "benchmark_entry_point": 665,
+      "benchmark_phrase5": 47,
+      "benchmark_text_shingle": 121,
+      "duplicate_doc": 4,
+      "length_or_render_skip": 403,
+      "val_code_shingle_overlap": 100,
+      "val_repo_overlap": 572,
+      "val_text_shingle_overlap": 570
+    },
+    "prose": {
+      "banned_url": 5,
+      "banned_url_in_text": 4,
+      "benchmark_code_shingle": 13,
+      "benchmark_phrase5": 1,
+      "benchmark_text_shingle": 11,
+      "budget_remainder": 2,
+      "length_or_render_skip": 657,
+      "val_text_shingle_overlap": 5
+    },
+    "reasoning": {
+      "benchmark_code_shingle": 12,
+      "benchmark_text_shingle": 10,
+      "length_or_render_skip": 173,
+      "val_code_shingle_overlap": 22,
+      "val_text_shingle_overlap": 8
+    },
+    "tool": {
+      "banned_url_in_text": 2,
+      "benchmark_code_shingle": 213,
+      "benchmark_entry_point": 78,
+      "benchmark_phrase5": 128,
+      "benchmark_text_shingle": 38,
+      "length_or_render_skip": 137,
+      "val_code_shingle_overlap": 8,
+      "val_repo_overlap": 6,
+      "val_text_shingle_overlap": 218
+    }
+  },
+  "train_repos_count": 464,
+  "train_text_shingles": 890914,
+  "train_val_code_shingle_overlap": 0,
+  "train_val_repo_overlap": 0,
+  "train_val_shingle_overlap": 0,
+  "train_val_text_shingle_overlap": 0,
+  "val_code_shingles": 81047,
+  "val_rejections_by_domain": {
+    "code": {
+      "benchmark_code_shingle": 7,
+      "benchmark_entry_point": 19,
+      "benchmark_phrase5": 1,
+      "benchmark_text_shingle": 5,
+      "length_or_render_skip": 2
+    },
+    "prose": {
+      "length_or_render_skip": 59
+    },
+    "reasoning": {
+      "benchmark_code_shingle": 2,
+      "benchmark_text_shingle": 1,
+      "length_or_render_skip": 2
+    },
+    "tool": {
+      "banned_url_in_text": 1,
+      "benchmark_code_shingle": 3,
+      "benchmark_entry_point": 2,
+      "benchmark_phrase5": 1,
+      "benchmark_text_shingle": 5,
+      "length_or_render_skip": 7
+    }
+  },
+  "val_text_shingles": 63040,
+  "scope": "QAD corpus only. Case-folded text shingles of 10 words and code shingles of 13 tokens, selected five-word phrases, entry points, benchmark IDs and repository exclusions. Base pretraining exposure unknown."
+}

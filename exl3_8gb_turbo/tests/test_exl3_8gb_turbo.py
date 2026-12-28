@@ -58,7 +58,7 @@ class UnionTests(unittest.TestCase):
     def test_no_cross_row_leak(self):
         ids = torch.tensor([[4, 2], [1, 4]])
         result = union_rescore(self.x[:2], self.rows, ids)
-        out = result.dense(512)
+        out = result.dense(512, excluded=-torch.inf)
         self.assertTrue(out[0, 1].isneginf() and out[1, 2].isneginf())
         self.assertEqual(int(out.isfinite().sum()), 4)
         torch.testing.assert_close(out.gather(1, ids), result.values)
@@ -176,7 +176,8 @@ class HeadTests(unittest.TestCase):
             got = self.swap.forward(x, {})
             ref = torch.cat([self.swap.forward(r, {}) for r in x.split(1, dim=1)], 1)
             self.assertTrue(torch.equal(got, ref))
-            self.assertEqual(int(got.isfinite().sum()), q * 8)
+            self.assertTrue(got.isfinite().all())
+            self.assertEqual(int((got != -65504).sum()), q * 8)
 
     def test_exact_follows_stock_even_on_clear_shortlist_miss(self):
         rows = torch.tensor([[1.0, 100.0], [2.0, -1.0]], dtype=torch.half)
@@ -219,7 +220,7 @@ class HeadTests(unittest.TestCase):
         y = self.swap.forward(self.x, {}, torch.float32)
         self.assertEqual(y.shape, (1, 16, 44))
         self.assertEqual(y.dtype, torch.float32)
-        self.assertTrue(y[..., 41:].isneginf().all())
+        self.assertTrue((y[..., 41:] == -65504).all())
         self.head.trim_padded_out = True
         self.assertEqual(self.swap.forward(self.x[0], {}).shape, (16, 41))
 

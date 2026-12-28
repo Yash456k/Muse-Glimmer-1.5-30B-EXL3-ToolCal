@@ -1,0 +1,14 @@
+{
+  "ptq_gpu_weights_bytes": 6748551556,
+  "qad_gpu_weights_bytes": 6748551556,
+  "qad_gpu_weights_gb": 6.7486,
+  "byte_delta": 0,
+  "zero_byte_delta": true,
+  "hybrid_nope": false,
+  "checked_trellis_tensors": 720,
+  "checked_vision_tensors": 1718,
+  "checked_frozen_head_tensors": 4,
+  "updated_scale_or_norm_tensors": 1040,
+  "sha256_mismatches": [],
+  "sha256_intact": true
+}

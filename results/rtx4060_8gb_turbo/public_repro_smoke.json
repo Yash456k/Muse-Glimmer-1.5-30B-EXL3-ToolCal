@@ -1,0 +1,668 @@
+{
+  "date": "2026-12-28",
+  "platform": "Windows 11 WDDM, 16 GiB system memory, 8188 MiB GPU (rounded)",
+  "package": "exl3-8gb-turbo 0.2.0",
+  "tested_wheel_sha256": "09d7208e788a5ed21aa024bd011ded563351fe4d7c6bfcb6337346496aa19139",
+  "installed_package_sha256": {
+    "exl3_8gb_turbo/__init__.py": "cddc034dbb34c9b6d7e440d50442a9923849747ebf2586c345ca17baae2e4833",
+    "exl3_8gb_turbo/_cuda.py": "dd7bed710c6280e808fdb17b646065703c8da00e06b8ee76bfed2f33451a3cd5",
+    "exl3_8gb_turbo/_integration.py": "9ce0466fbae431cc3dfeb1ea1a88bd3bfa3cef531af4328547e227e17420b64f",
+    "exl3_8gb_turbo/async_prefetch.py": "c58b9c39401298e1108c997124a5f2b8566325048ee83858fd9a129569a05a75",
+    "exl3_8gb_turbo/benchmarks/__init__.py": "1b226c117907de974fe736c0a4bb6bc01ba748ba8161b582c1d348b0599d5a92",
+    "exl3_8gb_turbo/benchmarks/audit.py": "9f0d3d6372b1f17c59b1209195a072151d403d530c7c701867310a8af25ba5cd",
+    "exl3_8gb_turbo/benchmarks/audit_results.json": "691f8473341287cd59f74cd36ea8b0614a1e1efaa5bbf68ddaa12778098c1a6e",
+    "exl3_8gb_turbo/benchmarks/reconstruct.py": "788cd418c2fa0cdfb74e5b15ffaefabb9a7c5de5bbdffad5546d09e5712f29a3",
+    "exl3_8gb_turbo/benchmarks/union.py": "5474f12c961c8348fff48b9f9bff110102e560ab5d7b78cf35060796c7288cfb",
+    "exl3_8gb_turbo/benchmarks/union_results.json": "f9ae639ca05e7a4bdd31eee40092d11d9a14f5b716ada256926bef45144ce5f0",
+    "exl3_8gb_turbo/cli.py": "c8505d1ffe998ea41614b9baccbceb8886802ddf7af892d464cba7f56fb1b497",
+    "exl3_8gb_turbo/gate16.py": "79342a73dbf3cb88cc78c7fdca5810c6ef7cd0b159761347868b0008f6b91802",
+    "exl3_8gb_turbo/head_swap.py": "b3bfe83b85e04a0951e71db52f739bcac954b6cf91fed79516bc9b9859bde398",
+    "exl3_8gb_turbo/long96k.py": "d1218ba7062ea22afc3da6d01628b626c2b5807fe9229bef0bd40fe062575e87",
+    "exl3_8gb_turbo/monitor.py": "09b9957e6b34c1ddc835c74a2ab0ca3ef976ba329e6ffd17ca262e9f65d5c43c",
+    "exl3_8gb_turbo/needle16.py": "3f0d8c47912e7823423225fafdd2d78bf5601244dc90c62f708e9f201bbb6946",
+    "exl3_8gb_turbo/placement.py": "0f38d71e4e8d09900c06fe871ca01c6536744b1d63967ee508a98d9e255b5803",
+    "exl3_8gb_turbo/prompts.py": "f762a584d9fa3f292941ec2d7520a258a30a15a7b3030d5e93415149f302682e",
+    "exl3_8gb_turbo/sam_turbo_wrapper.py": "9b61e9e52f985cf61e2fa7184962ed745b9773fc6e914c8224206ad9054bec53",
+    "exl3_8gb_turbo/screen.cu": "e325a4999c89167bfabfdf731e0e77dfc44ce83f22d02f3fdda8699c3592ade9",
+    "exl3_8gb_turbo/selector16.py": "71cc0f0205713b6c15eaf11329a94e1c3ad5806f89d9e4a0d9234cc5ae90a8d2",
+    "exl3_8gb_turbo/tiled16.cu": "0eb646c0c313af8a52a04e1c2c405c18f7897de85ff53e13ef313e187e04b044",
+    "exl3_8gb_turbo/workloads.py": "979a282c0fa04607813611760de4c46738ec2a6fdeeda254471a6c04f2315880"
+  },
+  "provenance": "Only the installed wheel package directory was copied. The three model shards were checked against public SHA-256 digests. No frozen data, external benchmark modules or prefetch.",
+  "timing": "Single-job greedy. Whole-device NVML sampled through setup and requests. Decode excludes prefill and the first emitting batch. Wall covers the request only. Timing includes reasoning, formatting and sampled stops. First batches can include compilation.",
+  "stock_scope": "Two stock Generator jobs with no drafter. Original resident then screened greedy for 16 IDs of the file-edit test. Approximate outside this comparison.",
+  "dflash2_scope": "48-ID warmup then five forced 128-ID prefixes. Comparison hashes refer to prior saved runs. No new 164-task or native five-workload run.",
+  "long_scope": "Adaptive live CPU suffixes, no neural assistant. The Python check parses the structure. All three decoded outputs compared to the previously checked frozen-bank run after LF normalization.",
+  "host_guard": "First stock attempt stopped at the 1024 MiB reserve and first draft attempt stopped at 512 MiB. Successful runs used process-local reserves recorded below. Preserve sufficient host headroom for your workload.",
+  "target_revision": "0bc142747684febb100fe0488ad5bbdb05c5d866",
+  "draft_revision": "91ea6e3cd13b46b3e341a379e0127ff8f66db5e9",
+  "target_shards_sha256": [
+    "2b57f57223aa85adb478a60acdf7242dc60f8883770b92a949dccfd85a03f78b",
+    "127e33aeee3bc7edc66eeb4fabbaa7273440c563382dc654192bbc45dab363d3"
+  ],
+  "draft_shard_sha256": "9f37550f29a8288ba01a449860bd1c430705b536c42eedda43dceb3e435d2788",
+  "modes": {
+    "stock": {
+      "mode": "stock",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver": "621.01",
+      "torch": "2.9.0+cu128",
+      "exllamav3": "1.7.6+cu128.torch2.9.0",
+      "settings": {
+        "EXL3_DFLASH2_HOST_CB": "1",
+        "EXL3_AUTOSPLIT_MARGIN_MB": "32",
+        "EXL3_QC_STAGING": "0",
+        "EXL3_INT8_SLICE_N": "384",
+        "EXL3_PREFILL_SUB_CHUNK": "128"
+      },
+      "host_reserve_mb": "512",
+      "before": {
+        "cuda_free_mib": 7106.0,
+        "host_free_mib": 3544.33203125,
+        "allocated_mib": 0.0,
+        "reserved_mib": 0.0
+      },
+      "runs": {
+        "native": {
+          "prompt_tokens": 289,
+          "prompt_sha256": "7fef183667874d2a01374ba69f8cc73b681f208a3e6193adb96842677ced3f82",
+          "ids_sha256": "f9d0778c4b7617b1108eb9b67aa142169a11d6c89a88dfd06f1ab80c6bad84ff",
+          "stop": {
+            "eos_reason": "max_new_tokens",
+            "eos_triggering_token_id": null,
+            "cached_tokens": 0,
+            "new_tokens": 16
+          },
+          "first_tokens": 1,
+          "first_s": 1.9458908999804407,
+          "decode_tokens": 15,
+          "decode_s": 0.827444100053981,
+          "decode_tps": 18.128112822390573,
+          "wall_s": 2.7733350000344217,
+          "wall_tps": 5.769227302075448,
+          "min_cuda_free_mib": 182.0,
+          "peak_nvml_mib": 7238.6171875
+        },
+        "screen": {
+          "prompt_tokens": 289,
+          "prompt_sha256": "7fef183667874d2a01374ba69f8cc73b681f208a3e6193adb96842677ced3f82",
+          "ids_sha256": "f9d0778c4b7617b1108eb9b67aa142169a11d6c89a88dfd06f1ab80c6bad84ff",
+          "stop": {
+            "eos_reason": "max_new_tokens",
+            "eos_triggering_token_id": null,
+            "cached_tokens": 0,
+            "new_tokens": 16
+          },
+          "first_tokens": 1,
+          "first_s": 0.9979460999602452,
+          "decode_tokens": 15,
+          "decode_s": 0.8045293999603018,
+          "decode_tps": 18.644439843640455,
+          "wall_s": 1.802475499920547,
+          "wall_tps": 8.876680987178622,
+          "min_cuda_free_mib": 652.0,
+          "peak_nvml_mib": 6863.015625
+        }
+      },
+      "embedding_bytes": 2689662976,
+      "target_loaded": {
+        "cuda_free_mib": 272.0,
+        "host_free_mib": 3215.140625,
+        "allocated_mib": 6778.9541015625,
+        "reserved_mib": 6790.0
+      },
+      "context": 16384,
+      "screen": "TiledScreen",
+      "after_swap": {
+        "cuda_free_mib": 704.0,
+        "host_free_mib": 494.265625,
+        "allocated_mib": 6310.45751953125,
+        "reserved_mib": 6314.0
+      },
+      "exact_ids": true,
+      "matched": 16,
+      "tested": 16,
+      "peak_nvml_mib": 7345.015625,
+      "samples": 1405,
+      "peak_temp_c": 82
+    },
+    "dflash2": {
+      "mode": "dflash2",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver": "621.01",
+      "torch": "2.9.0+cu128",
+      "exllamav3": "1.7.6+cu128.torch2.9.0",
+      "settings": {
+        "EXL3_DFLASH2_HOST_CB": "1",
+        "EXL3_AUTOSPLIT_MARGIN_MB": "32",
+        "EXL3_QC_STAGING": "0",
+        "EXL3_INT8_SLICE_N": "384",
+        "EXL3_PREFILL_SUB_CHUNK": "128"
+      },
+      "host_reserve_mb": "256",
+      "before": {
+        "cuda_free_mib": 7106.0,
+        "host_free_mib": 3831.1953125,
+        "allocated_mib": 0.0,
+        "reserved_mib": 0.0
+      },
+      "runs": {
+        "cold_python": {
+          "prompt_tokens": 92,
+          "prompt_sha256": "bb136b4b695206ce9b1d4fd2512d695eaea31f14575d77b00aefa7339c4fae95",
+          "ids_sha256": "08e930a2b1d897b46ac849029cc4fd615accdf6ea428c4103dea301ba8b18ce4",
+          "stop": {
+            "eos_reason": "max_new_tokens",
+            "eos_triggering_token_id": null,
+            "cached_tokens": 0,
+            "new_tokens": 128
+          },
+          "first_tokens": 4,
+          "first_s": 20.162461000028998,
+          "decode_tokens": 124,
+          "decode_s": 3.464035400073044,
+          "decode_tps": 35.796400925171056,
+          "wall_s": 23.62649640010204,
+          "wall_tps": 5.417646265971419,
+          "min_cuda_free_mib": 144.0,
+          "peak_nvml_mib": 7383.328125,
+          "rounds": {
+            "dflash2": 18,
+            "fallback": 16
+          },
+          "accepted": {
+            "dflash2": 94,
+            "fallback": 0
+          },
+          "probes": 1,
+          "flushes": 1,
+          "same_ids_as_earlier_gated_prefix": true,
+          "same_ids_as_earlier_native_prefix": false,
+          "same_ids_as_earlier_gated_repeat": true
+        },
+        "tool_agent": {
+          "prompt_tokens": 283,
+          "prompt_sha256": "b5078c620150249b472839425917f3c17232ff510755c0f8d83cdd3efe86da76",
+          "ids_sha256": "26c0c2192ff01a6290725639f6e210e90d53ea68309b4082a49fdc6779f794d2",
+          "stop": {
+            "eos_reason": "max_new_tokens",
+            "eos_triggering_token_id": null,
+            "cached_tokens": 0,
+            "new_tokens": 128
+          },
+          "first_tokens": 2,
+          "first_s": 7.580314800026827,
+          "decode_tokens": 126,
+          "decode_s": 3.5553146000020206,
+          "decode_tps": 35.439901717819396,
+          "wall_s": 11.135629400028847,
+          "wall_tps": 11.494635408724038,
+          "min_cuda_free_mib": 86.0,
+          "peak_nvml_mib": 7441.328125,
+          "rounds": {
+            "dflash2": 11,
+            "fallback": 32,
+            "ngram": 3
+          },
+          "accepted": {
+            "dflash2": 65,
+            "fallback": 0,
+            "ngram": 17
+          },
+          "probes": 2,
+          "flushes": 2,
+          "same_ids_as_earlier_gated_prefix": true,
+          "same_ids_as_earlier_native_prefix": true,
+          "same_ids_as_earlier_gated_repeat": true
+        },
+        "file_edit": {
+          "prompt_tokens": 289,
+          "prompt_sha256": "7fef183667874d2a01374ba69f8cc73b681f208a3e6193adb96842677ced3f82",
+          "ids_sha256": "54eee8fc1d407354b881437c7a229496d703db4320c0b133836b8ae6606c11f9",
+          "stop": {
+            "eos_reason": "max_new_tokens",
+            "eos_triggering_token_id": null,
+            "cached_tokens": 0,
+            "new_tokens": 128
+          },
+          "first_tokens": 4,
+          "first_s": 1.168946500052698,
+          "decode_tokens": 124,
+          "decode_s": 1.323248100001365,
+          "decode_tps": 93.70880638322632,
+          "wall_s": 2.492194600054063,
+          "wall_tps": 51.360355245623,
+          "min_cuda_free_mib": 84.0,
+          "peak_nvml_mib": 7443.328125,
+          "rounds": {
+            "dflash2": 7,
+            "ngram": 5
+          },
+          "accepted": {
+            "dflash2": 55,
+            "ngram": 61
+          },
+          "probes": 0,
+          "flushes": 0,
+          "same_ids_as_earlier_gated_prefix": true,
+          "same_ids_as_earlier_native_prefix": true,
+          "same_ids_as_earlier_gated_repeat": true
+        },
+        "jsonl": {
+          "prompt_tokens": 587,
+          "prompt_sha256": "f60dbc34edcb8187df48a234739671910993bf973f9bb73e5297e4db0233a0d2",
+          "ids_sha256": "31088c47b81afda5b2bc17e961a42ee7585cc6a0c263421bc8a9478bdc3fca31",
+          "stop": {
+            "eos_reason": "max_new_tokens",
+            "eos_triggering_token_id": null,
+            "cached_tokens": 0,
+            "new_tokens": 128
+          },
+          "first_tokens": 15,
+          "first_s": 12.253971100086346,
+          "decode_tokens": 113,
+          "decode_s": 0.9437430999241769,
+          "decode_tps": 119.73597476800492,
+          "wall_s": 13.197714200010523,
+          "wall_tps": 9.698649179711586,
+          "min_cuda_free_mib": 82.0,
+          "peak_nvml_mib": 7445.328125,
+          "rounds": {
+            "dflash2": 4,
+            "ngram": 6
+          },
+          "accepted": {
+            "dflash2": 36,
+            "ngram": 82
+          },
+          "probes": 0,
+          "flushes": 0,
+          "same_ids_as_earlier_gated_prefix": true,
+          "same_ids_as_earlier_native_prefix": true,
+          "same_ids_as_earlier_gated_repeat": true
+        },
+        "prose": {
+          "prompt_tokens": 56,
+          "prompt_sha256": "df2bc304fab5761a9d74e0cda3e4e63a9c1cd4a3e341f088cd3c2fbb55cd88c0",
+          "ids_sha256": "cb71ba0aaa48655694979697af8de7efcb315073cd95bf2940a094353f51865e",
+          "stop": {
+            "eos_reason": "max_new_tokens",
+            "eos_triggering_token_id": null,
+            "cached_tokens": 0,
+            "new_tokens": 128
+          },
+          "first_tokens": 1,
+          "first_s": 0.40864080004394054,
+          "decode_tokens": 127,
+          "decode_s": 7.614712000009604,
+          "decode_tps": 16.678240752879404,
+          "wall_s": 8.023352800053544,
+          "wall_tps": 15.95343034138369,
+          "min_cuda_free_mib": 82.0,
+          "peak_nvml_mib": 7445.328125,
+          "rounds": {
+            "dflash2": 9,
+            "fallback": 112
+          },
+          "accepted": {
+            "dflash2": 7,
+            "fallback": 0
+          },
+          "probes": 6,
+          "flushes": 7,
+          "same_ids_as_earlier_gated_prefix": false,
+          "same_ids_as_earlier_native_prefix": false,
+          "same_ids_as_earlier_gated_repeat": false
+        }
+      },
+      "embedding_bytes": 2689662976,
+      "target_loaded": {
+        "cuda_free_mib": 272.0,
+        "host_free_mib": 3557.4609375,
+        "allocated_mib": 6778.9541015625,
+        "reserved_mib": 6790.0
+      },
+      "context": 16384,
+      "screen": "TiledScreen",
+      "after_swap": {
+        "cuda_free_mib": 750.0,
+        "host_free_mib": 886.6328125,
+        "allocated_mib": 6298.10400390625,
+        "reserved_mib": 6312.0
+      },
+      "before_draft": {
+        "cuda_free_mib": 750.0,
+        "host_free_mib": 886.4453125,
+        "allocated_mib": 6298.10400390625,
+        "reserved_mib": 6312.0
+      },
+      "mapped_trellises_mib": {
+        "fc": 105.625,
+        "layers.0.mlp.down_proj": 31.6875,
+        "layers.0.mlp.gate_proj": 31.6875,
+        "layers.0.mlp.up_proj": 31.6875,
+        "layers.0.attention_conv.kernel_projection": 5.28125,
+        "layers.0.mlp_conv.kernel_projection": 5.28125,
+        "layers.1.attention_conv.kernel_projection": 5.28125,
+        "layers.1.mlp_conv.kernel_projection": 5.28125
+      },
+      "rings_mib": 50.0,
+      "after_draft": {
+        "cuda_free_mib": 240.0,
+        "host_free_mib": 592.58984375,
+        "allocated_mib": 6798.8125,
+        "reserved_mib": 6822.0
+      },
+      "resident_weight_mib": 439.1359176635742,
+      "warmup": {
+        "prompt_tokens": 32,
+        "prompt_sha256": "411f4daf0464c4a17ffb304add3c4963e8e3d18465e719d652a59f7e4b5a36a2",
+        "ids_sha256": "0ac601a033ce4378a47a21562f9f9555384cd12640fb86fd5a447a0b5150af6c",
+        "stop": {
+          "eos_reason": "max_new_tokens",
+          "eos_triggering_token_id": null,
+          "cached_tokens": 0,
+          "new_tokens": 48
+        },
+        "first_tokens": 2,
+        "first_s": 35.52809989999514,
+        "decode_tokens": 46,
+        "decode_s": 3.0175453999545425,
+        "decode_tps": 15.244178265120041,
+        "wall_s": 38.54564529994968,
+        "wall_tps": 1.2452768562175986,
+        "min_cuda_free_mib": 152.0,
+        "peak_nvml_mib": 7374.640625,
+        "rounds": {
+          "dflash2": 5,
+          "fallback": 39
+        },
+        "accepted": {
+          "dflash2": 4,
+          "fallback": 0
+        },
+        "probes": 2,
+        "flushes": 2
+      },
+      "peak_nvml_mib": 7445.328125,
+      "samples": 6802,
+      "peak_temp_c": 84
+    },
+    "long96k": {
+      "mode": "long96k",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver": "621.01",
+      "torch": "2.9.0+cu128",
+      "exllamav3": "1.7.6+cu128.torch2.9.0",
+      "settings": {
+        "EXL3_DFLASH2_HOST_CB": "1",
+        "EXL3_AUTOSPLIT_MARGIN_MB": "32",
+        "EXL3_QC_STAGING": "0",
+        "EXL3_INT8_SLICE_N": "384",
+        "EXL3_PREFILL_SUB_CHUNK": "128"
+      },
+      "host_reserve_mb": "512",
+      "before": {
+        "cuda_free_mib": 7106.0,
+        "host_free_mib": 4741.09765625,
+        "allocated_mib": 0.0,
+        "reserved_mib": 0.0
+      },
+      "runs": {
+        "needle": {
+          "prompt_tokens": 92639,
+          "prompt_sha256": "6a7ee527af93bc7e24cc62903a045c6d2bd82f6a0e01fd4d8706bc53f3b1bef4",
+          "ids_sha256": "8de887bb980b7427bf2312ef9c3762b983150246be576d3e1daa467e0c38ab00",
+          "stop": {
+            "eos_reason": "stop_token",
+            "eos_triggering_token_id": 200008,
+            "cached_tokens": 0,
+            "new_tokens": 103
+          },
+          "first_tokens": 1,
+          "first_s": 396.06545579992235,
+          "decode_tokens": 102,
+          "decode_s": 3.622433300013654,
+          "decode_tps": 28.157868358712232,
+          "wall_s": 399.687889099936,
+          "wall_tps": 0.2577010782887304,
+          "min_cuda_free_mib": 318.0,
+          "peak_nvml_mib": 7102.6171875,
+          "widths": {
+            "4": 24,
+            "1": 8,
+            "8": 11
+          },
+          "accepted": 60,
+          "hits": {
+            "25": [
+              true,
+              true
+            ],
+            "50": [
+              true,
+              true
+            ],
+            "75": [
+              true,
+              true
+            ],
+            "90": [
+              true,
+              true
+            ]
+          },
+          "strict": 8,
+          "decoded_sha256_utf8_lf": "0e60738b3d20c75e7d1e6c9c6a1dfffb3aa4ef839694f56efd65f22ac28c3d4a",
+          "same_decoded_text_as_earlier_frozen_run": true,
+          "same_ids_as_earlier_frozen_run": true
+        },
+        "file_edit": {
+          "prompt_tokens": 92845,
+          "prompt_sha256": "0f998ec6e8a3f4dc55c5c306e055b828ea51c0b80c1b1ed26da0c537e829063c",
+          "ids_sha256": "49c70b0a30a4972f2b29659d700998dbcfb22a06ef6593b7eda82f6e4565b67a",
+          "stop": {
+            "eos_reason": "stop_token",
+            "eos_triggering_token_id": 200008,
+            "cached_tokens": 92416,
+            "new_tokens": 216
+          },
+          "first_tokens": 1,
+          "first_s": 3.5305119999684393,
+          "decode_tokens": 215,
+          "decode_s": 3.6919074000325054,
+          "decode_tps": 58.23548012014251,
+          "wall_s": 7.222419400000945,
+          "wall_tps": 29.90687580396837,
+          "min_cuda_free_mib": 318.0,
+          "peak_nvml_mib": 7199.390625,
+          "widths": {
+            "4": 17,
+            "8": 6,
+            "16": 11,
+            "1": 7
+          },
+          "accepted": 175,
+          "edit_structure": true,
+          "decoded_sha256_utf8_lf": "1e3ef4c8e17262ccd25aa46cca9f09b2a51834a9e0e56e8433a419ccda77337b",
+          "same_decoded_text_as_earlier_frozen_run": true,
+          "same_ids_as_earlier_frozen_run": true
+        },
+        "jsonl": {
+          "prompt_tokens": 93143,
+          "prompt_sha256": "738a10d4ca13361dcdd16346c73ce64ecf9a68e1bbdaecc14676db06b9144429",
+          "ids_sha256": "677376b5568c5ffaee778952fca7af671ddd730b00cd78a2e5b5662a86c4730f",
+          "stop": {
+            "eos_reason": "stop_token",
+            "eos_triggering_token_id": 200008,
+            "cached_tokens": 92416,
+            "new_tokens": 505
+          },
+          "first_tokens": 1,
+          "first_s": 5.006573399994522,
+          "decode_tokens": 504,
+          "decode_s": 5.450885800062679,
+          "decode_tps": 92.46203616927814,
+          "wall_s": 10.457459200057201,
+          "wall_tps": 48.290888861152595,
+          "min_cuda_free_mib": 318.0,
+          "peak_nvml_mib": 7199.390625,
+          "widths": {
+            "4": 6,
+            "8": 9,
+            "16": 31,
+            "1": 1
+          },
+          "accepted": 458,
+          "exact_12_records": true,
+          "decoded_sha256_utf8_lf": "5b63eddb1927fd38222979aff4dc0815706a54318d076e92556362fce63d1f70",
+          "same_decoded_text_as_earlier_frozen_run": true,
+          "same_ids_as_earlier_frozen_run": true
+        }
+      },
+      "embedding_bytes": 2689662976,
+      "target_loaded": {
+        "cuda_free_mib": 272.0,
+        "host_free_mib": 4242.37890625,
+        "allocated_mib": 6778.9541015625,
+        "reserved_mib": 6790.0
+      },
+      "context": 98304,
+      "screen": "TiledScreen",
+      "after_swap": {
+        "cuda_free_mib": 750.0,
+        "host_free_mib": 1544.94140625,
+        "allocated_mib": 6298.10400390625,
+        "reserved_mib": 6312.0
+      },
+      "q4_mib": 351.0,
+      "recurrent_mib": 97.5,
+      "neural_draft": false,
+      "proposer": "adaptive live suffixes",
+      "prefix_tokens": 92583,
+      "lines": 4491,
+      "expected": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "offset": {
+        "25": 22436,
+        "50": 45830,
+        "75": 69184,
+        "90": 83222
+      },
+      "peak_nvml_mib": 7200.6171875,
+      "samples": 29433,
+      "peak_temp_c": 89
+    },
+    "chat": {
+      "mode": "dflash2",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver": "621.01",
+      "torch": "2.9.0+cu128",
+      "exllamav3": "1.7.6+cu128.torch2.9.0",
+      "settings": {
+        "EXL3_DFLASH2_HOST_CB": "1",
+        "EXL3_AUTOSPLIT_MARGIN_MB": "32",
+        "EXL3_QC_STAGING": "0",
+        "EXL3_INT8_SLICE_N": "384",
+        "EXL3_PREFILL_SUB_CHUNK": "128"
+      },
+      "host_reserve_mb": "256",
+      "before": {
+        "cuda_free_mib": 7106.0,
+        "host_free_mib": 4749.625,
+        "allocated_mib": 0.0,
+        "reserved_mib": 0.0
+      },
+      "runs": {
+        "chat": {
+          "prompt_tokens": 161,
+          "prompt_sha256": "a424ea0635721b60d08f54b3f2d4174cd9df30e9da0d12d3c6dc839802789c42",
+          "ids_sha256": "1a0fd7312fb9a4c162a7b1f4575c560834b6e3a2e535fe70725dc78ec5b9aa97",
+          "stop": {
+            "eos_reason": "stop_token",
+            "eos_triggering_token_id": 200008,
+            "cached_tokens": 0,
+            "new_tokens": 117
+          },
+          "first_tokens": 7,
+          "first_s": 2.0429463000036776,
+          "decode_tokens": 110,
+          "decode_s": 3.746906300075352,
+          "decode_tps": 29.357552922470425,
+          "wall_s": 5.78985260007903,
+          "wall_tps": 20.207768328748642,
+          "min_cuda_free_mib": 132.0,
+          "peak_nvml_mib": 7300.125,
+          "rounds": {
+            "dflash2": 18,
+            "fallback": 16
+          },
+          "accepted": {
+            "dflash2": 83,
+            "fallback": 0
+          },
+          "probes": 1,
+          "flushes": 1
+        }
+      },
+      "embedding_bytes": 2689662976,
+      "target_loaded": {
+        "cuda_free_mib": 272.0,
+        "host_free_mib": 4347.046875,
+        "allocated_mib": 6778.9541015625,
+        "reserved_mib": 6790.0
+      },
+      "context": 16384,
+      "screen": "TiledScreen",
+      "after_swap": {
+        "cuda_free_mib": 750.0,
+        "host_free_mib": 1674.53125,
+        "allocated_mib": 6298.10400390625,
+        "reserved_mib": 6312.0
+      },
+      "before_draft": {
+        "cuda_free_mib": 750.0,
+        "host_free_mib": 1673.41796875,
+        "allocated_mib": 6298.10400390625,
+        "reserved_mib": 6312.0
+      },
+      "mapped_trellises_mib": {
+        "fc": 105.625,
+        "layers.0.mlp.down_proj": 31.6875,
+        "layers.0.mlp.gate_proj": 31.6875,
+        "layers.0.mlp.up_proj": 31.6875,
+        "layers.0.attention_conv.kernel_projection": 5.28125,
+        "layers.0.mlp_conv.kernel_projection": 5.28125,
+        "layers.1.attention_conv.kernel_projection": 5.28125,
+        "layers.1.mlp_conv.kernel_projection": 5.28125
+      },
+      "rings_mib": 50.0,
+      "after_draft": {
+        "cuda_free_mib": 240.0,
+        "host_free_mib": 1147.23828125,
+        "allocated_mib": 6798.8125,
+        "reserved_mib": 6822.0
+      },
+      "resident_weight_mib": 439.1359176635742,
+      "peak_nvml_mib": 7300.125,
+      "samples": 1488,
+      "peak_temp_c": 87
+    }
+  }
+}

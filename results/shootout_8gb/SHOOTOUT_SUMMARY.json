@@ -843,7 +843,46 @@
       "receipts": 4,
       "code": 4,
       "elapsed_s": 20.68729196721688,
-      "truncated": false
+      "truncated": false,
+      "strict_keyed_fields": 8,
+      "post_hoc_fields_after_removing_station_prefix": 8,
+      "expected": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "parsed_response": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "timing": "Includes prompt calibration, tokenization and generation."
     },
     "atomic7460": {
       "prompt_tokens": 90185,
@@ -868,7 +907,46 @@
       "receipts": 4,
       "code": 4,
       "elapsed_s": 27.292687218170613,
-      "truncated": false
+      "truncated": false,
+      "strict_keyed_fields": 8,
+      "post_hoc_fields_after_removing_station_prefix": 8,
+      "expected": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "parsed_response": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "timing": "Includes prompt calibration, tokenization and generation."
     },
     "oliver": {
       "prompt_tokens": 90185,
@@ -893,7 +971,46 @@
       "receipts": 4,
       "code": 4,
       "elapsed_s": 28.29209802299738,
-      "truncated": false
+      "truncated": false,
+      "strict_keyed_fields": 8,
+      "post_hoc_fields_after_removing_station_prefix": 8,
+      "expected": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "parsed_response": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "timing": "Includes prompt calibration, tokenization and generation."
     },
     "qwen": {
       "prompt_tokens": 89824,
@@ -918,13 +1035,62 @@
       "receipts": 0,
       "code": 0,
       "elapsed_s": 22.460030414164066,
-      "truncated": false
+      "truncated": false,
+      "strict_keyed_fields": 0,
+      "post_hoc_fields_after_removing_station_prefix": 8,
+      "expected": {
+        "25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "parsed_response": {
+        "S25": [
+          "07117b9af2c2",
+          "return (x * 156) ^ 9332"
+        ],
+        "S50": [
+          "8f5f0f200059",
+          "return (x * 181) ^ 9657"
+        ],
+        "S75": [
+          "4819fb9f9b70",
+          "return (x * 206) ^ 9982"
+        ],
+        "S90": [
+          "ce65bcfecc65",
+          "return (x * 221) ^ 10177"
+        ]
+      },
+      "timing": "Includes prompt calibration, tokenization and generation."
     }
   },
   "status": "complete",
   "offline_smoke": false,
   "exl3_q4_minus_fp16": {
     "base_pass_at_1": 0.018292682926829285,
-    "plus_pass_at_1": 0.018292682926829285
-  }
+    "plus_pass_at_1": 0.018292682926829285,
+    "strict_gains": [
+      76,
+      95,
+      116,
+      118
+    ],
+    "strict_losses": [
+      97
+    ]
+  },
+  "scope": "RTX PRO 6000 Blackwell 96 GB. Four 98,304-token slots. Weight budget excludes KV and runtime. See SHOOTOUT_SUMMARY.md for protocol differences."
 }

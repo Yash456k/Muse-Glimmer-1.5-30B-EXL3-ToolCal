@@ -35,7 +35,8 @@
       "window_drafted_rounds": 3,
       "mean_accepted_below": 1.8,
       "single_steps_before_neural_probe": 16
-    }
+    },
+    "host_reserve_mib": 1536
   },
   "evaluation": {
     "dataset": "HumanEvalPlus v0.1.10",
@@ -149,7 +150,28 @@
       ],
       "net": 0
     },
-    "comparison": "Regrading the same server answers changed task 39 to a timeout. The same grader produced equal aggregate scores for both answer sets. Hardware, runtime and reasoning limits differed. No full native laptop control."
+    "comparison": "The server regrade recorded an additional-suite fail on task 39. Task 163 alone has a suite timeout. Only 74 extracted programs match across machines.",
+    "diagnostic": {
+      "task": "HumanEval/39",
+      "input": "prime_fib(12)",
+      "separate_replay": "four-second input timeout"
+    },
+    "grading": "Separate Linux x86-64 host, Python 3.12.13, four workers, fast_check=False",
+    "native_paired_tasks": [
+      "HumanEval/1",
+      "HumanEval/10",
+      "HumanEval/20",
+      "HumanEval/25",
+      "HumanEval/40",
+      "HumanEval/44",
+      "HumanEval/62",
+      "HumanEval/87",
+      "HumanEval/114",
+      "HumanEval/124"
+    ],
+    "native_paired_decode_tps": 15.315183470604863,
+    "server_requested_reasoning_budget": 1024,
+    "laptop_separate_reasoning_budget": null
   },
   "rates": {
     "decode_tokens": 57436,
@@ -160,7 +182,9 @@
     "wall_tokens": 58579,
     "wall_s": 2295.187976199668,
     "wall_tps": 25.52252826672353,
-    "cached_prompt_tokens": 0
+    "cached_prompt_tokens": 0,
+    "loop_s": 2304.524403,
+    "invocation_s": 2365.39
   },
   "proposals": {
     "accepted": 39685,

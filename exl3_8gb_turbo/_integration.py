@@ -160,9 +160,9 @@ class Installation:
         if mode != "resident":
             probes = _probe(self.head.forward, self.device)
             if mode != "exact":
-                from ._cuda import CudaScreen
+                from .selector16 import build_screen
 
-                self.screen = CudaScreen(self.head.inner)
+                self.screen = build_screen(self.head.inner)
             self.weights["head"] = _Trellis(self.head.inner)
             self.weights["head"].map()
             if self.screen is not None:

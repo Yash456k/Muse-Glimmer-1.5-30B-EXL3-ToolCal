@@ -11,7 +11,7 @@ certifi==2022.12.7
 charset-normalizer==2.1.1
 click==8.5.1
 einops==0.8.2
-exllamav3 @ file://./exllamav3-1.7.6+cu128.torch2.9.0-cp312-cp312-linux_x86_64.whl
+# Local Linux wheel exllamav3-1.7.6+cu128.torch2.9.0-cp312-cp312-linux_x86_64.whl
 fastapi==0.169.0
 fastapi-slim==0.129.1
 filelock==4.6.1
@@ -19,7 +19,7 @@ fla-core==0.6.2
 flash-linear-attention==0.6.2
 frozenlist==1.8.0
 fsspec==2026.9.0
-gguf @ file://./llama.cpp/gguf-py
+# gguf-py built from llama.cpp fd36a77c
 h11==0.16.0
 hf-xet==1.8.2
 httpcore2==2.3.0

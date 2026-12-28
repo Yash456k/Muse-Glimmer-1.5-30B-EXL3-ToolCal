@@ -1,5 +1,5 @@
-# TabbyAPI config for SC-QAD 1.93 bpw on >= 12 GB discrete GPUs with FP16 KV cache and optional DFlash-2 draft model.
-# Requires ExLlamaV3 >= 1.7.6 / TabbyAPI built on ExLlamaV3 >= 1.7.6.
+# Experimental server profile. 12 GB capacity with the separate draft is unverified.
+# Launch from the directory containing models/ with both models named below.
 # Download draft model:
 #   hf download Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw --local-dir ./models/Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw
 model:
@@ -7,5 +7,9 @@ model:
   model_name: Muse-Glimmer-1.5-30B-exl3-SC-QAD-1.93bpw
   max_seq_len: 262144
   cache_mode: FP16
-  draft:
-    draft_model_name: Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw
+  max_batch_size: 1
+  chunk_size: 256
+draft_model:
+  draft_mode: model
+  draft_model_dir: ./models
+  draft_model_name: Muse-Glimmer-1.5-30B-assistant-exl3-3.0bpw
